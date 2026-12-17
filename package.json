@@ -13,7 +13,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@astryxdesign/cli": "^0.7.27",
+    "@astryxdesign/core": "^0.7.27",
+    "@astryxdesign/theme-butter": "^0.7.27",
     "@google-cloud/firestore": "^7.11.0",
+    "@stylexjs/stylex": "^0.19.2",
     "lucide-react": "^0.511.0",
     "next": "^15.3.2",
     "react": "^19.1.0",

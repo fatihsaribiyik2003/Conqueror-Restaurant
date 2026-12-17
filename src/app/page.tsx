@@ -13,7 +13,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     searchParams,
   ]);
 
-  const tableNumber = params.masa || params.table;
+  const tableNumber = params.masa || params.table || "12";
 
   return <MenuExperience payload={payload} tableNumber={tableNumber} />;
 }

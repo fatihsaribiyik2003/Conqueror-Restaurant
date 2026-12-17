@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   serverExternalPackages: ["@google-cloud/firestore"],
+  experimental: {
+    optimizePackageImports: ["@astryxdesign/core"],
+  },
   images: {
     remotePatterns: [
       {

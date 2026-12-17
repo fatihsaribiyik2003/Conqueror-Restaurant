@@ -1,17 +1,22 @@
-export type DietaryTag =
-  | "chef-signature"
-  | "vegetarian"
-  | "vegan"
-  | "gluten-free"
+export type MenuBadgeTag =
+  | "popular"
+  | "new"
   | "spicy"
-  | "popular";
+  | "vegetarian"
+  | "chef";
+
+export interface PortionOption {
+  id: string;
+  label: string;
+  description: string;
+  price: number;
+}
 
 export interface MenuCategory {
   id: string;
   slug: string;
   name: string;
   description: string;
-  icon: string;
   order: number;
 }
 
@@ -19,6 +24,7 @@ export interface MenuItem {
   id: string;
   categoryId: string;
   name: string;
+  shortDescription: string;
   description: string;
   ingredients: string[];
   price: number;
@@ -26,22 +32,17 @@ export interface MenuItem {
   imageUrl: string;
   prepTimeMinutes: number;
   calories: number;
-  tags: DietaryTag[];
+  tags: MenuBadgeTag[];
   allergens: string[];
+  portions: PortionOption[];
   available: boolean;
-  featured?: boolean;
   order: number;
 }
 
 export interface RestaurantInfo {
   name: string;
   tagline: string;
-  story: string;
   openingHours: string;
-  address: string;
-  phone: string;
-  wifiName: string;
-  wifiNote: string;
   serviceNote: string;
 }
 
