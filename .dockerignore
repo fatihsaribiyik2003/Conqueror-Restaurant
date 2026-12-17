@@ -1,0 +1,15 @@
+Dockerfile
+.dockerignore
+node_modules
+npm-debug.log*
+.next
+out
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+README.md
+ROADMAP.md
+.vscode
+.idea
