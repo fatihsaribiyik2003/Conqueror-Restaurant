@@ -1,43 +1,17 @@
 # ============================================================================
-# Conqueror Restaurant - Google Cloud Run Uyumlu Multi-Stage Dockerfile
+# Conqueror Restaurant - Vite + React 19 + Astryx Multi-Stage Cloud Run Image
 # ============================================================================
 
-FROM node:22-alpine AS base
-RUN apk add --no-cache libc6-compat
+FROM node:22-alpine AS builder
 WORKDIR /app
-
-# 1. Aşama: Bağımlılıkların Kurulumu
-FROM base AS deps
 COPY package.json package-lock.json* ./
 RUN npm ci
-
-# 2. Aşama: Next.js Standalone Derlemesi
-FROM base AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
-ENV NODE_ENV=production
 RUN npm run build
 
-# 3. Aşama: Hafif ve Güvenli Google Cloud Run Çalışma İmajı
-FROM node:22-alpine AS runner
-WORKDIR /app
-
-ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
-ENV PORT=8080
-ENV HOSTNAME="0.0.0.0"
-
-RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 nextjs
-
-COPY --from=builder /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-USER nextjs
+FROM nginx:1.27-alpine AS runner
+COPY --from=builder /app/dist /usr/share/nginx/html
+RUN printf 'server {\n  listen 8080;\n  server_name _;\n  root /usr/share/nginx/html;\n  index index.html;\n  location / {\n    try_files $uri $uri/ /index.html;\n  }\n}\n' > /etc/nginx/conf.d/default.conf
 
 EXPOSE 8080
-
-CMD ["node", "server.js"]
+CMD ["nginx", "-g", "daemon off;"]

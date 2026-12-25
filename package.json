@@ -1,35 +1,36 @@
 {
   "name": "conqueror-restaurant",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Conqueror Restaurant - Google Cloud Run & Firestore Serverless Digital Menu Platform",
+  "type": "module",
+  "description": "Conqueror Restaurant — Meta Astryx Design System ile Geliştirilmiş Premium Restoran Web Platformu",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.13.0"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start -p 8080 -H 0.0.0.0",
-    "typecheck": "tsc --noEmit"
+    "dev": "vite --port 3000 --host",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 8080 --host 0.0.0.0"
   },
   "dependencies": {
-    "@astryxdesign/cli": "^0.7.27",
-    "@astryxdesign/core": "^0.7.27",
-    "@astryxdesign/theme-butter": "^0.7.27",
-    "@google-cloud/firestore": "^7.11.0",
+    "@astryxdesign/core": "0.7.27",
+    "@astryxdesign/theme-butter": "0.7.27",
+    "@astryxdesign/theme-chocolate": "0.7.27",
     "@stylexjs/stylex": "^0.19.2",
     "lucide-react": "^0.511.0",
-    "next": "^15.3.2",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.7",
+    "@astryxdesign/cli": "0.7.27",
+    "@stylexjs/unplugin": "^0.19.2",
     "@types/node": "^22.15.21",
     "@types/react": "^19.1.5",
     "@types/react-dom": "^19.1.5",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^4.1.7",
-    "typescript": "^5.8.3"
+    "@vitejs/plugin-react": "^4.5.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
   }
 }
