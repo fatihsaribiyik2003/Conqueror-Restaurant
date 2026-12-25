@@ -4,13 +4,13 @@ import { AppShell } from "@astryxdesign/core/AppShell";
 import { Button } from "@astryxdesign/core/Button";
 import { Center } from "@astryxdesign/core/Center";
 import { Divider } from "@astryxdesign/core/Divider";
-import { Grid } from "@astryxdesign/core/Grid";
+import { Grid, GridSpan } from "@astryxdesign/core/Grid";
 import { Heading } from "@astryxdesign/core/Heading";
+import { useMediaQuery } from "@astryxdesign/core/hooks";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { Link } from "@astryxdesign/core/Link";
-import { NavIcon } from "@astryxdesign/core/NavIcon";
 import { Section } from "@astryxdesign/core/Section";
 import {
   TopNav,
@@ -19,7 +19,7 @@ import {
 } from "@astryxdesign/core/TopNav";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
-import { Flame, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { OPENING_HOURS, RESTAURANT_BRAND } from "@/data/restaurantData";
 
 interface RestaurantShellProps {
@@ -31,7 +31,7 @@ interface RestaurantShellProps {
 const NAV_LINKS = [
   { path: "/", label: "Ana Sayfa" },
   { path: "/menu", label: "Menü" },
-  { path: "/hakkimizda", label: "Hakkımızda" },
+  { path: "/hakkimizda", label: "Hikaye & Mekan" },
   { path: "/rezervasyon", label: "Rezervasyon" },
   { path: "/iletisim", label: "İletişim" },
 ] as const;
@@ -43,6 +43,7 @@ export function RestaurantShell({
 }: RestaurantShellProps) {
   const location = useLocation();
   const navigate = useNavigate();
+  const isDesktop = useMediaQuery("(min-width: 900px)");
 
   const handleNav = (path: string) => {
     navigate(path);
@@ -52,16 +53,15 @@ export function RestaurantShell({
   return (
     <AppShell
       height="auto"
-      variant="surface"
+      variant="section"
       contentPadding={0}
       topNav={
         <TopNav
-          label="Conqueror Istanbul ana gezinti menüsü"
+          label="Conqueror ana gezinti çubuğu"
           heading={
             <TopNavHeading
               heading={RESTAURANT_BRAND.shortName}
-              subheading="Karaköy • İstanbul"
-              logo={<NavIcon icon={<Icon icon={Flame} size="sm" color="accent" />} />}
+              subheading="Boğazkesen No. 42"
               headingHref="/"
             />
           }
@@ -87,13 +87,11 @@ export function RestaurantShell({
                 variant="ghost"
                 label={
                   colorMode === "light"
-                    ? "Akşam atmosferine (koyu tema) geç"
-                    : "Gündüz atmosferine (krem tema) geç"
+                    ? "Akşam görünümüne geç"
+                    : "Gündüz görünümüne geç"
                 }
                 tooltip={
-                  colorMode === "light"
-                    ? "Akşam Atmosferi (Koyu)"
-                    : "Gündüz Atmosferi (Krem)"
+                  colorMode === "light" ? "Akşam Görünümü" : "Gündüz Görünümü"
                 }
                 icon={
                   <Icon
@@ -106,7 +104,7 @@ export function RestaurantShell({
               <Button
                 variant="primary"
                 size="md"
-                label="Masa Ayırtın"
+                label="Masa Ayırt"
                 onClick={() => handleNav("/rezervasyon")}
               />
             </HStack>
@@ -121,89 +119,91 @@ export function RestaurantShell({
           variant="muted"
           dividers={["top"]}
           paddingInline={6}
-          paddingBlock={8}
+          paddingBlock={10}
           width="100%"
         >
           <Center axis="horizontal">
-            <VStack gap={6} width="100%" maxWidth={1160}>
-            <Grid columns={{ minWidth: 240, max: 4 }} gap={6}>
-              <VStack gap={2}>
-                <Heading level={3}>{RESTAURANT_BRAND.name}</Heading>
-                <Text type="supporting" color="secondary">
-                  {RESTAURANT_BRAND.slogan}. Açık meşe ateşi ve mevsimsel Anadolu
-                  gastronomisi.
-                </Text>
-                <Text type="supporting" color="accent" weight="medium">
-                  Kıyafet Kodu: {RESTAURANT_BRAND.dressCode}
-                </Text>
-              </VStack>
+            <VStack gap={8} width="100%" maxWidth={1160}>
+              <Grid columns={isDesktop ? 12 : 1} gap={8} align="start">
+                <GridSpan columns={isDesktop ? 5 : 1}>
+                  <VStack gap={3} maxWidth={420}>
+                    <Heading level={2}>{RESTAURANT_BRAND.name}</Heading>
+                    <Text type="body" color="secondary">
+                      {RESTAURANT_BRAND.heroSubheadline}
+                    </Text>
+                    <Text type="supporting" color="secondary">
+                      {RESTAURANT_BRAND.address}
+                    </Text>
+                  </VStack>
+                </GridSpan>
 
-              <VStack gap={2}>
-                <Text type="label" weight="semibold">
-                  Keşfedin
-                </Text>
-                <VStack gap={1.5} hAlign="start">
-                  {NAV_LINKS.map((item) => (
-                    <Link
-                      key={item.path}
-                      href={item.path}
-                      type="supporting"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNav(item.path);
-                      }}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </VStack>
-              </VStack>
-
-              <VStack gap={2}>
-                <Text type="label" weight="semibold">
-                  Servis Saatleri
-                </Text>
-                <VStack gap={1}>
-                  {OPENING_HOURS.map((row) => (
-                    <VStack key={row.id} gap={0}>
-                      <Text type="supporting" weight="medium">
-                        {row.days}
-                      </Text>
-                      <Text type="supporting" color="secondary">
-                        {row.hours}
-                      </Text>
+                <GridSpan columns={isDesktop ? 3 : 1}>
+                  <VStack gap={2}>
+                    <Text type="supporting" color="accent" weight="semibold">
+                      SAYFALAR
+                    </Text>
+                    <VStack gap={1.5} hAlign="start">
+                      {NAV_LINKS.map((item) => (
+                        <Link
+                          key={item.path}
+                          href={item.path}
+                          type="body"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleNav(item.path);
+                          }}
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
                     </VStack>
-                  ))}
-                </VStack>
-              </VStack>
+                  </VStack>
+                </GridSpan>
 
-              <VStack gap={2}>
-                <Text type="label" weight="semibold">
-                  Konum &amp; Rezervasyon
+                <GridSpan columns={isDesktop ? 4 : 1}>
+                  <VStack gap={3}>
+                    <Text type="supporting" color="accent" weight="semibold">
+                      SERVİS &amp; REZERVASYON
+                    </Text>
+                    <VStack gap={1.5}>
+                      {OPENING_HOURS.map((row) => (
+                        <HStack
+                          key={row.id}
+                          gap={2}
+                          justify="between"
+                          vAlign="start"
+                        >
+                          <Text type="supporting" weight="medium">
+                            {row.days}
+                          </Text>
+                          <Text
+                            type="supporting"
+                            color="secondary"
+                            hasTabularNumbers
+                          >
+                            {row.hours}
+                          </Text>
+                        </HStack>
+                      ))}
+                    </VStack>
+                    <Divider />
+                    <Text type="supporting" weight="medium" hasTabularNumbers>
+                      {RESTAURANT_BRAND.phone} · {RESTAURANT_BRAND.email}
+                    </Text>
+                  </VStack>
+                </GridSpan>
+              </Grid>
+
+              <Divider />
+
+              <HStack gap={3} justify="between" vAlign="center" wrap="wrap">
+                <Text type="supporting" color="secondary">
+                  © {new Date().getFullYear()} Conqueror Karaköy.
                 </Text>
                 <Text type="supporting" color="secondary">
-                  {RESTAURANT_BRAND.address}
+                  {RESTAURANT_BRAND.dressCode} · {RESTAURANT_BRAND.valetInfo}
                 </Text>
-                <Text type="supporting" weight="semibold">
-                  {RESTAURANT_BRAND.phone}
-                </Text>
-                <Text type="supporting" color="secondary">
-                  {RESTAURANT_BRAND.email}
-                </Text>
-              </VStack>
-            </Grid>
-
-            <Divider />
-
-            <HStack gap={3} justify="between" vAlign="center" wrap="wrap">
-              <Text type="supporting" color="secondary">
-                © {new Date().getFullYear()} {RESTAURANT_BRAND.name}. Tüm hakları
-                saklıdır.
-              </Text>
-              <Text type="supporting" color="secondary">
-                Meta Astryx Design System ile geliştirilmiştir.
-              </Text>
-            </HStack>
+              </HStack>
             </VStack>
           </Center>
         </Section>

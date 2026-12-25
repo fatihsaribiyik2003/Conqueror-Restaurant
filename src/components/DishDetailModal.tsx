@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
 import { AspectRatio } from "@astryxdesign/core/AspectRatio";
-import { Badge } from "@astryxdesign/core/Badge";
-import { Banner } from "@astryxdesign/core/Banner";
 import { BottomSheet } from "@astryxdesign/core/BottomSheet";
 import { Button } from "@astryxdesign/core/Button";
-import { Card } from "@astryxdesign/core/Card";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
 import { Divider } from "@astryxdesign/core/Divider";
 import { Heading } from "@astryxdesign/core/Heading";
@@ -14,7 +11,7 @@ import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
 import { StackItem } from "@astryxdesign/core/Stack";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
-import { DISH_TAG_META, formatLira } from "@/components/DishCard";
+import { formatDishNotes, formatLira } from "@/components/DishCard";
 import type { DishItem, DishPortion } from "@/types/restaurant";
 
 interface DishDetailModalProps {
@@ -43,6 +40,7 @@ function DishDetailContent({
 }) {
   const activePortion =
     dish.portions.find((p) => p.id === selectedPortionId) ?? dish.portions[0];
+  const noteLine = formatDishNotes(dish.tags);
 
   return (
     <VStack gap={4}>
@@ -50,50 +48,39 @@ function DishDetailContent({
         <HStack gap={2} justify="between" vAlign="start">
           <StackItem size="fill">
             <VStack gap={0.5}>
+              {noteLine && (
+                <Text type="supporting" color="accent" weight="medium">
+                  {noteLine}
+                </Text>
+              )}
               <Heading level={2}>{dish.name}</Heading>
-              <Text type="supporting" color="secondary">
-                Hazırlık ~{dish.prepTimeMinutes} dk • {dish.calories} kcal
-              </Text>
             </VStack>
           </StackItem>
           <Button label="Kapat" variant="ghost" size="sm" onClick={onClose} />
         </HStack>
       )}
 
-      <Card padding={0}>
-        <AspectRatio ratio={16 / 9} fit="cover">
-          <img src={dish.imageUrl} alt={dish.name} />
-        </AspectRatio>
-      </Card>
-
-      {dish.tags.length > 0 && (
-        <HStack gap={1.5} wrap="wrap" vAlign="center">
-          {dish.tags.map((tag) => (
-            <Badge
-              key={tag}
-              label={DISH_TAG_META[tag].label}
-              variant={DISH_TAG_META[tag].variant}
-            />
-          ))}
-        </HStack>
-      )}
+      <AspectRatio ratio={16 / 10} fit="cover">
+        <img src={dish.imageUrl} alt={dish.name} />
+      </AspectRatio>
 
       <Text type="body">{dish.description}</Text>
 
       {dish.chefRecommendationNote && (
-        <Banner
-          status="info"
-          title="Baş Şefin Notu"
-          description={dish.chefRecommendationNote}
-          collapsible={false}
-        />
+        <VStack gap={1}>
+          <Text type="supporting" color="accent" weight="semibold">
+            MUTFAK NOTU
+          </Text>
+          <Text type="supporting" color="secondary">
+            {dish.chefRecommendationNote}
+          </Text>
+        </VStack>
       )}
 
       <Divider />
 
       <RadioList
-        label="Sunum ve Porsiyon Seçenekleri"
-        description="Tercih ettiğiniz porsiyon boyutunu seçebilirsiniz"
+        label="Porsiyon Tercihi"
         value={activePortion.id}
         onChange={onSelectPortion}
         width="100%"
@@ -105,7 +92,7 @@ function DishDetailContent({
             label={portion.label}
             description={portion.description}
             endContent={
-              <Text type="body" weight="bold" color="accent" hasTabularNumbers>
+              <Text type="body" weight="semibold" hasTabularNumbers>
                 {formatLira(portion.price, dish.currency)}
               </Text>
             }
@@ -113,23 +100,19 @@ function DishDetailContent({
         ))}
       </RadioList>
 
+      <Divider />
+
       <VStack gap={1}>
-        <Text type="label" weight="semibold">
-          Öne Çıkan Bileşenler
+        <Text type="supporting" weight="semibold">
+          Bileşenler: {dish.ingredients.join(", ")}
         </Text>
         <Text type="supporting" color="secondary">
-          {dish.ingredients.join(" • ")}
+          Hazırlık süresi ~{dish.prepTimeMinutes} dk
+          {dish.allergens.length > 0
+            ? ` · Alerjenler: ${dish.allergens.join(", ")}`
+            : " · Belirgin yaygın alerjen içermez"}
         </Text>
       </VStack>
-
-      {dish.allergens.length > 0 && (
-        <Banner
-          status="warning"
-          title="Alerjen Bilgisi"
-          description={`${dish.allergens.join(", ")} içerir.`}
-          collapsible={false}
-        />
-      )}
 
       <HStack gap={2} wrap="wrap">
         {onAddToTastingList && (
@@ -138,7 +121,7 @@ function DishDetailContent({
               variant="primary"
               size="lg"
               width="100%"
-              label={`Tadım Listeme Ekle • ${formatLira(
+              label={`Seçime Ekle — ${formatLira(
                 activePortion.price,
                 dish.currency
               )}`}
@@ -156,7 +139,7 @@ function DishDetailContent({
               variant={onAddToTastingList ? "secondary" : "primary"}
               size="lg"
               width="100%"
-              label="Bu Lezzet İçin Masa Ayırt"
+              label="Masa Rezervasyonu"
               onClick={() => {
                 onClose();
                 onNavigateToReservation();
@@ -193,15 +176,15 @@ export function DishDetailModal({
             onClose();
           }
         }}
-        width={540}
-        maxHeight="86dvh"
-        padding={5}
+        width={520}
+        maxHeight="88dvh"
+        padding={6}
       >
         {dish && (
           <VStack gap={4}>
             <DialogHeader
               title={dish.name}
-              subtitle={`Hazırlık ~${dish.prepTimeMinutes} dk • ${dish.calories} kcal`}
+              subtitle={formatDishNotes(dish.tags) || undefined}
               onOpenChange={(open) => {
                 if (!open) {
                   onClose();
@@ -231,9 +214,9 @@ export function DishDetailModal({
           onClose();
         }
       }}
-      label={dish?.name ?? "Yemek Detayı"}
+      label={dish?.name ?? "Tabak Detayı"}
       height="tall"
-      padding={4}
+      padding={5}
     >
       {dish ? (
         <DishDetailContent

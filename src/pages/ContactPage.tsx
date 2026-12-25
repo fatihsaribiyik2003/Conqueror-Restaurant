@@ -1,23 +1,20 @@
 import { type FormEvent, useState } from "react";
-import { Badge } from "@astryxdesign/core/Badge";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
 import { Center } from "@astryxdesign/core/Center";
 import { Divider } from "@astryxdesign/core/Divider";
 import { FormLayout } from "@astryxdesign/core/FormLayout";
-import { Grid } from "@astryxdesign/core/Grid";
+import { Grid, GridSpan } from "@astryxdesign/core/Grid";
 import { Heading } from "@astryxdesign/core/Heading";
+import { useMediaQuery } from "@astryxdesign/core/hooks";
 import { HStack } from "@astryxdesign/core/HStack";
-import { Icon } from "@astryxdesign/core/Icon";
-import { List, ListItem } from "@astryxdesign/core/List";
 import { Section } from "@astryxdesign/core/Section";
 import { Selector } from "@astryxdesign/core/Selector";
 import { Text } from "@astryxdesign/core/Text";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { VStack } from "@astryxdesign/core/VStack";
-import { Clock, Compass, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { SectionHeader } from "@/components/SectionHeader";
 import {
   CONTACT_TOPICS,
@@ -35,6 +32,8 @@ interface ContactErrors {
 }
 
 export function ContactPage() {
+  const isDesktop = useMediaQuery("(min-width: 900px)");
+
   const [fullName, setFullName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
@@ -50,17 +49,17 @@ export function ContactPage() {
   const validate = (): ContactErrors => {
     const errs: ContactErrors = {};
     if (fullName.trim().length < 3) {
-      errs.fullName = "Lütfen adınızı ve soyadınızı giriniz.";
+      errs.fullName = "Ad ve soyad bilgisi gereklidir.";
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email.trim())) {
-      errs.email = "Lütfen geçerli bir e-posta adresi giriniz.";
+      errs.email = "Geçerli bir e-posta adresi giriniz.";
     }
     if (!topic) {
-      errs.topic = "Lütfen mesaj konusunu seçiniz.";
+      errs.topic = "Konu seçiniz.";
     }
     if (message.trim().length < 12) {
-      errs.message = "Lütfen en az birkaç kelimelik detaylı bir mesaj yazınız.";
+      errs.message = "Lütfen talebinizi kısaca detaylandırınız.";
     }
     return errs;
   };
@@ -96,7 +95,7 @@ export function ContactPage() {
       setSendError(
         err instanceof Error
           ? err.message
-          : "Mesaj gönderilirken bir hata oluştu."
+          : "İleti gönderilirken bir sorun oluştu."
       );
     } finally {
       setIsSending(false);
@@ -104,261 +103,209 @@ export function ContactPage() {
   };
 
   return (
-    <Section variant="transparent" paddingInline={6} paddingBlock={6}>
+    <Section variant="transparent" paddingInline={6} paddingBlock={8}>
       <Center axis="horizontal">
         <VStack gap={8} width="100%" maxWidth={1160}>
-        <SectionHeader
-          eyebrow="İletişim & Ulaşım"
-          title="Bize Ulaşın"
-          subtitle="Özel davetler, kurumsal akşam yemekleri, basın talepleri veya menümüz hakkındaki sorularınız için misafir ilişkileri ekibimiz yanınızda."
-          level={1}
-        />
+          <SectionHeader
+            eyebrow="Ulaşım & Yazışma"
+            title="İletişim"
+            subtitle="Özel mahzen odası davetleri, basın talepleri ve ulaşım bilgileri."
+            level={1}
+          />
 
-        <Grid columns={{ minWidth: 300, max: 2 }} gap={8} align="start">
-          {/* Sol Sütun: Adres, Telefon, Google Maps Yer Tutucu ve Çalışma Saatleri */}
-          <VStack gap={6}>
-            <Card padding={5} elevation="low">
-              <VStack gap={4}>
-                <Heading level={2}>Adres ve Doğrudan İletişim</Heading>
-
-                <List hasDividers density="spacious" edge="flush">
-                  <ListItem
-                    itemKey="contact-address"
-                    align="start"
-                    startContent={
-                      <Icon icon={MapPin} size="sm" color="accent" />
-                    }
-                    label="Restoran Adresi"
-                    description={
-                      <Text type="supporting" color="secondary">
-                        {RESTAURANT_BRAND.address}
-                      </Text>
-                    }
-                  />
-                  <ListItem
-                    itemKey="contact-phone"
-                    align="start"
-                    startContent={
-                      <Icon icon={Phone} size="sm" color="accent" />
-                    }
-                    label="Telefon & Rezervasyon Masası"
-                    description={
-                      <Text type="supporting" color="secondary">
-                        {RESTAURANT_BRAND.phone}
-                      </Text>
-                    }
-                  />
-                  <ListItem
-                    itemKey="contact-email"
-                    align="start"
-                    startContent={<Icon icon={Mail} size="sm" color="accent" />}
-                    label="E-posta"
-                    description={
-                      <Text type="supporting" color="secondary">
-                        {RESTAURANT_BRAND.email}
-                      </Text>
-                    }
-                  />
-                  <ListItem
-                    itemKey="contact-transport"
-                    align="start"
-                    startContent={
-                      <Icon icon={Compass} size="sm" color="accent" />
-                    }
-                    label="Ulaşım ve Vale"
-                    description={
-                      <Text type="supporting" color="secondary">
-                        {RESTAURANT_BRAND.coordinatesLabel}.{" "}
-                        {RESTAURANT_BRAND.valetInfo}
-                      </Text>
-                    }
-                  />
-                </List>
-              </VStack>
-            </Card>
-
-            {/* Google Maps Entegrasyon Alanı */}
-            <Card variant="muted" padding={6}>
-              <Center>
-                <VStack gap={3} hAlign="center" maxWidth={440}>
-                  <Icon icon={Navigation} size="lg" color="accent" />
-                  <Badge
-                    label="Google Maps Konum Entegrasyonu"
-                    variant="yellow"
-                  />
-                  <Heading level={3} justify="center">
-                    Karaköy • Boğazkesen Caddesi No: 42
-                  </Heading>
-                  <Text type="supporting" color="secondary" justify="center">
-                    {RESTAURANT_BRAND.coordinatesLabel}. Canlı gömülü harita
-                    çerçevesi için VITE_GOOGLE_MAPS_EMBED_KEY tanımlanabilir veya
-                    doğrudan Google Haritalar üzerinden rota başlatabilirsiniz.
+          <Grid columns={isDesktop ? 12 : 1} gap={8} align="start">
+            {/* Sol 5 Sütun: Çerçevesiz Tipografik Adres, Saatler ve Harita Alanı */}
+            <GridSpan columns={isDesktop ? 5 : 1}>
+              <VStack gap={6}>
+                <VStack gap={2}>
+                  <Text type="supporting" color="accent" weight="semibold">
+                    ADRES &amp; TELEFON
                   </Text>
-                  <Button
-                    variant="secondary"
-                    label="Google Haritalar'da Yol Tarifi Aç"
-                    href={RESTAURANT_BRAND.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
+                  <Heading level={3}>Boğazkesen Cad. No. 42</Heading>
+                  <Text type="body" color="secondary">
+                    {RESTAURANT_BRAND.address}
+                  </Text>
+                  <Text type="body" weight="medium" hasTabularNumbers>
+                    {RESTAURANT_BRAND.phone}
+                  </Text>
+                  <Text type="supporting" color="secondary">
+                    {RESTAURANT_BRAND.email}
+                  </Text>
                 </VStack>
-              </Center>
-            </Card>
 
-            {/* Servis Saatleri */}
-            <Card padding={5} elevation="low">
-              <VStack gap={3}>
-                <HStack gap={2} vAlign="center">
-                  <Icon icon={Clock} size="sm" color="accent" />
-                  <Heading level={3}>Çalışma ve Servis Saatleri</Heading>
-                </HStack>
+                <Divider />
 
-                <List hasDividers density="balanced" edge="flush">
-                  {OPENING_HOURS.map((row) => (
-                    <ListItem
-                      key={row.id}
-                      itemKey={`hrs-${row.id}`}
-                      label={row.days}
-                      description={
-                        <Text type="supporting" color="secondary">
-                          {row.note}
-                        </Text>
-                      }
-                      endContent={
-                        <Badge
-                          label={row.hours}
-                          variant={row.hours === "Kapalı" ? "neutral" : "yellow"}
-                        />
-                      }
-                    />
-                  ))}
-                </List>
-              </VStack>
-            </Card>
-          </VStack>
-
-          {/* Sağ Sütun: Doğrulamalı İletişim Formu */}
-          <Card padding={6} elevation="low">
-            <form onSubmit={handleSubmit} noValidate>
-              <FormLayout defaultOptionality="required">
-                <VStack gap={5}>
-                  <VStack gap={1}>
-                    <Heading level={2}>İletişim Formu</Heading>
-                    <Text type="supporting" color="secondary">
-                      Mesajlarınız misafir ilişkileri ekibimiz tarafından aynı
-                      iş günü içerisinde yanıtlanır.
+                {/* Google Maps Yer Tutucu Alanı */}
+                <Section variant="muted" padding={5}>
+                  <VStack gap={2} hAlign="start">
+                    <Text type="supporting" color="accent" weight="semibold">
+                      HARİTA &amp; KONUM
                     </Text>
+                    <Text type="supporting" color="secondary" hasTabularNumbers>
+                      {RESTAURANT_BRAND.coordinatesLabel}
+                    </Text>
+                    <Text type="supporting" color="secondary">
+                      {RESTAURANT_BRAND.valetInfo} Gömülü canlı harita katmanı
+                      için VITE_GOOGLE_MAPS_EMBED_KEY yapılandırılabilir.
+                    </Text>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      label="Google Haritalar'da Aç"
+                      href={RESTAURANT_BRAND.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
                   </VStack>
+                </Section>
 
-                  {submission && (
-                    <Banner
-                      status="success"
-                      title={`Mesajınız Alındı (Kayıt No: ${submission.ticketId})`}
-                      description={
-                        submission.isMockMode
-                          ? "Önizleme modunda doğrulandı. Canlı e-posta/CRM iletimi için VITE_API_BASE_URL ortam değişkenini POST /api/contact ucuna bağlayabilirsiniz."
-                          : "Ekibimiz en kısa sürede sizinle iletişime geçecektir."
-                      }
-                      collapsible={false}
-                    />
-                  )}
+                <Divider />
 
-                  {sendError && (
-                    <Banner
-                      status="error"
-                      title="Gönderim Hatası"
-                      description={sendError}
-                      collapsible={false}
-                    />
-                  )}
-
-                  <TextInput
-                    label="Adınız ve Soyadınız"
-                    placeholder="Adınız Soyadınız"
-                    autoComplete="name"
-                    value={fullName}
-                    onChange={setFullName}
-                    width="100%"
-                    status={
-                      errors.fullName
-                        ? { type: "error", message: errors.fullName }
-                        : undefined
-                    }
-                  />
-
-                  <Grid columns={{ minWidth: 200, max: 2 }} gap={4}>
-                    <TextInput
-                      type="email"
-                      label="E-posta Adresiniz"
-                      placeholder="adiniz@eposta.com"
-                      autoComplete="email"
-                      value={email}
-                      onChange={setEmail}
-                      width="100%"
-                      status={
-                        errors.email
-                          ? { type: "error", message: errors.email }
-                          : undefined
-                      }
-                    />
-
-                    <TextInput
-                      type="tel"
-                      inputMode="tel"
-                      label="Telefon Numaranız"
-                      isOptional
-                      placeholder="05XX XXX XX XX"
-                      autoComplete="tel"
-                      value={phone}
-                      onChange={setPhone}
-                      width="100%"
-                    />
-                  </Grid>
-
-                  <Selector
-                    label="Konu"
-                    placeholder="Konu seçiniz"
-                    options={CONTACT_TOPICS}
-                    value={topic || undefined}
-                    onChange={(val) => setTopic(val ?? "")}
-                    width="100%"
-                    status={
-                      errors.topic
-                        ? { type: "error", message: errors.topic }
-                        : undefined
-                    }
-                  />
-
-                  <TextArea
-                    label="Mesajınız"
-                    placeholder="Etkinlik tarihi, tahmini kişi sayısı veya sorunuzu detaylandırabilirsiniz..."
-                    rows={5}
-                    maxLength={600}
-                    value={message}
-                    onChange={setMessage}
-                    width="100%"
-                    status={
-                      errors.message
-                        ? { type: "error", message: errors.message }
-                        : undefined
-                    }
-                  />
-
-                  <Divider />
-
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="lg"
-                    width="100%"
-                    isLoading={isSending}
-                    label="Mesajı Gönder"
-                  />
+                <VStack gap={3}>
+                  <Text type="supporting" color="accent" weight="semibold">
+                    HAFTALIK SAATLER
+                  </Text>
+                  <VStack gap={2}>
+                    {OPENING_HOURS.map((row) => (
+                      <HStack
+                        key={row.id}
+                        gap={2}
+                        justify="between"
+                        vAlign="start"
+                      >
+                        <Text type="supporting" weight="medium">
+                          {row.days}
+                        </Text>
+                        <Text
+                          type="supporting"
+                          color="secondary"
+                          hasTabularNumbers
+                        >
+                          {row.hours}
+                        </Text>
+                      </HStack>
+                    ))}
+                  </VStack>
                 </VStack>
-              </FormLayout>
-            </form>
-          </Card>
-        </Grid>
+              </VStack>
+            </GridSpan>
+
+            {/* Sağ 7 Sütun: Doğrulamalı İletişim Formu */}
+            <GridSpan columns={isDesktop ? 7 : 1}>
+              <Card padding={6}>
+                <form onSubmit={handleSubmit} noValidate>
+                  <FormLayout defaultOptionality="required">
+                    <VStack gap={5}>
+                      <Heading level={2}>Mesaj Gönderin</Heading>
+
+                      {submission && (
+                        <Banner
+                          status="success"
+                          title={`İletiniz Kaydedildi (${submission.ticketId})`}
+                          description={
+                            submission.isMockMode
+                              ? "Önizleme modunda doğrulandı. Canlı e-posta iletimi için VITE_API_BASE_URL değişkenini POST /api/contact servisine bağlayınız."
+                              : "Misafir ilişkileri ekibimiz aynı gün içinde dönüş yapacaktır."
+                          }
+                          collapsible={false}
+                        />
+                      )}
+
+                      {sendError && (
+                        <Banner
+                          status="error"
+                          title="Gönderim Hatası"
+                          description={sendError}
+                          collapsible={false}
+                        />
+                      )}
+
+                      <TextInput
+                        label="Ad Soyad"
+                        placeholder="Adınız Soyadınız"
+                        autoComplete="name"
+                        value={fullName}
+                        onChange={setFullName}
+                        width="100%"
+                        status={
+                          errors.fullName
+                            ? { type: "error", message: errors.fullName }
+                            : undefined
+                        }
+                      />
+
+                      <Grid columns={{ minWidth: 200, max: 2 }} gap={4}>
+                        <TextInput
+                          type="email"
+                          label="E-posta"
+                          placeholder="adiniz@ornek.com"
+                          autoComplete="email"
+                          value={email}
+                          onChange={setEmail}
+                          width="100%"
+                          status={
+                            errors.email
+                              ? { type: "error", message: errors.email }
+                              : undefined
+                          }
+                        />
+
+                        <TextInput
+                          type="tel"
+                          inputMode="tel"
+                          label="Telefon"
+                          isOptional
+                          placeholder="0532 000 00 00"
+                          autoComplete="tel"
+                          value={phone}
+                          onChange={setPhone}
+                          width="100%"
+                        />
+                      </Grid>
+
+                      <Selector
+                        label="Konu"
+                        placeholder="Konu seçiniz"
+                        options={CONTACT_TOPICS}
+                        value={topic || undefined}
+                        onChange={(val) => setTopic(val ?? "")}
+                        width="100%"
+                        status={
+                          errors.topic
+                            ? { type: "error", message: errors.topic }
+                            : undefined
+                        }
+                      />
+
+                      <TextArea
+                        label="Mesajınız"
+                        placeholder="Davet tarihi, tahmini kişi sayısı veya sorunuzu yazabilirsiniz..."
+                        rows={5}
+                        maxLength={600}
+                        value={message}
+                        onChange={setMessage}
+                        width="100%"
+                        status={
+                          errors.message
+                            ? { type: "error", message: errors.message }
+                            : undefined
+                        }
+                      />
+
+                      <Button
+                        type="submit"
+                        variant="primary"
+                        size="lg"
+                        width="100%"
+                        isLoading={isSending}
+                        label="Gönder"
+                      />
+                    </VStack>
+                  </FormLayout>
+                </form>
+              </Card>
+            </GridSpan>
+          </Grid>
         </VStack>
       </Center>
     </Section>
