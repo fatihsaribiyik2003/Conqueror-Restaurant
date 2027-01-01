@@ -1,28 +1,40 @@
-# Conqueror Istanbul — Meta Astryx Premium Restoran Platformu
+# Conqueror Karaköy — Modern Restoran Web Sitesi, Mobil QR Menü & Yönetim Paneli
 
-**Meta Astryx Design System (`@astryxdesign/core`)**, **React 19**, **TypeScript**, **Vite** ve **StyleX (`@stylexjs/stylex`)** kullanılarak geliştirilmiş 5 sayfalık modern restoran deneyimi.
+**Meta Astryx Design System (`@astryxdesign/core`)**, **React 19**, **TypeScript**, **Vite** ve **StyleX (`@stylexjs/stylex`)** ile geliştirilmiş; derin zeytin/orman yeşili, koyu espresso, sıcak keten ve fırçalanmış pirinç paletine sahip modern gastronomi platformu.
 
-## Teknoloji ve Tasarım Sistemi
-- **UI & Tasarım Sistemi:** Meta Astryx v0.7.27 (`AppShell`, `TopNav`, `Overlay`, `MediaTheme`, `ClickableCard`, `TabList`, `DateInput`, `Selector`, `RadioList`, `Lightbox`, `BottomSheet`, `Dialog`, `Banner`, `Skeleton`)
-- **Özel Tema (`conqueror`):** `@astryxdesign/theme-chocolate` temel alınarak `defineTheme` ve `npx @astryxdesign/cli theme build` ile derlenen sıcak krem (`#FAF6EF`), antrasit siyah (`#181512`), mat altın (`#8A6421` / `#D4A857`) ve toprak tonları paleti; **Fraunces** serif başlıklar, **Albert Sans** gövde metinleri ve **Lucide** ikonları.
-- **Yönlendirme:** `react-router-dom` (`/` Ana Sayfa, `/menu` Menü & QR Menü, `/hakkimizda` Hakkımızda & Lightbox Galeri, `/rezervasyon` Online Rezervasyon, `/iletisim` İletişim).
+## Öne Çıkan Özellikler
 
-## Yerel Çalıştırma
+- **Yüzen Hap (Floating Pill) Üst Menü:** Koyu cam etkili yuvarlak üst gezinti barı, canlı kaydırma ilerleme çizgisi (`ProgressBar`) ve hızlı masa rezervasyonu aksiyonu.
+- **Dinamik Ana Sayfa Sahneleri (`/`):**
+  - Kaydırma duyarlı (ve manuel kaydırmada otomatik duran) imza tabak vitrin sahnesi.
+  - Mutfak vurguları şeridi ve hız ayarlı (`Duraklat`, `Yavaş`, `Normal`, `Hızlı`) kayan tabak galerisi.
+  - İnteraktif **"Mutfaktan Sofraya"** HTML5 `<canvas>` akışkan mercek ve mikro-baloncuk dönüşüm tuvali (tıklayınca tam dalga geçişi).
+  - Dikey ilerleme çubuklu 4 adımlı mutfak hikayesi (`Günlük Taze Tedarik` → `Usta Hazırlık` → `Taş Fırın & Odun Ateşi` → `Sıcak Sunum`).
+  - Kategori filtreli (`Tüm Yorumlar`, `Akşam Yemeği`, `Kahvaltı`, `Özel Davet`) yatay kaydırılabilir müşteri deneyimleri.
+- **Mobil Öncelikli Hızlı QR Menü (`/qr-menu` ve `/qr-menu?masa=5`):**
+  - Telefon ekranına tam oturan hızlı kabuk, sabit kategori hapları (`Başlangıçlar`, `Ana Yemekler`, `Taş Fırın`, `Tatlılar`, `İçecekler`), anlık arama, porsiyon/alerjen detayları (`Acılı`, `Vejetaryen`, `Glutensiz`), canlı `"Bugün Tükendi"` durumu ve `"Günün Şef Önerisi"` vitrini.
+- **Çekmece Menülü Yönetim Paneli (`/admin`):**
+  - Mobilde çekmece (`Drawer` & `SideNav`) menülü yönetim arayüzü.
+  - Menü kategorisi, yemek/içecek, fiyat (`₺`), fotoğraf ve **"Bugün Stokta / Tükendi"** + **"Günün Şef Önerisi"** anahtarlarını anlık ekleme/düzenleme.
+  - Her masa numarası (`Masa 1`, `Masa 2`...) için doğrudan okutulabilir **QR Kod Üretme ve PNG (1024px) / Vektörel SVG İndirme** stüdyosu.
+  - Masa rezervasyonları, iletişim talepleri ve rol tabanlı yetki yönetimi (`admin` = Restoran Sahibi, `editor` = Mutfak / Menü Editörü).
+
+## Yerel Çalıştırma ve Kalite Kontrolü
 
 ```bash
 npm install
 npm run dev
 ```
 
-Uygulama `http://localhost:3000` adresinde açılır. Üretim derlemesi için:
+Üretim derlemesi ve Astryx tasarım sistemi doğrulaması:
 
 ```bash
 npm run build
 npx @astryxdesign/cli doctor --built .
 ```
 
-## Canlı Backend ve Harita Bağlantısı
-Uygulama varsayılan olarak sahte sunucu kaydı taklidi yapmaz; `src/data/restaurantData.ts` içerisindeki ayrıştırılmış örnek katalog ile çalışır ve form onaylarında önizleme durumunu açıkça belirtir. Canlı bir API veya Google Cloud Run / Firestore servisi bağlamak için `.env` dosyasında şu değişkenleri tanımlamanız yeterlidir:
-
-- `VITE_API_BASE_URL`: `GET /api/menu`, `POST /api/reservations` ve `POST /api/contact` uçlarını sunan servis adresi.
-- `VITE_GOOGLE_MAPS_EMBED_KEY`: İletişim sayfasındaki konum çerçevesi için isteğe bağlı Google Maps Embed API anahtarı.
+## Ücretsiz Yayınlama (Deployment)
+Proje herhangi bir sunucu bağımlılığı olmadan ücretsiz yayınlanmaya hazırdır:
+- **Vercel (Kredi kartsız ücretsiz):** GitHub reposunu bağlayın (`vercel.json` SPA yönlendirmeleri hazırdır).
+- **Firebase Hosting:** `firebase deploy` (`firebase.json` hazırdır).
+- **Google Cloud Run / Docker:** Çok aşamalı Nginx `Dockerfile` hazırdır.

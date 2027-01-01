@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Banner } from "@astryxdesign/core/Banner";
 import { BottomSheet } from "@astryxdesign/core/BottomSheet";
@@ -24,12 +24,11 @@ import {
 } from "@/components/DishCard";
 import { DishDetailModal } from "@/components/DishDetailModal";
 import { SectionHeader } from "@/components/SectionHeader";
-import { fetchMenuCatalog } from "@/services/restaurantService";
+import { useRestaurantStore } from "@/services/restaurantStore";
 import type {
   DishItem,
   DishPortion,
   DishTag,
-  MenuCategory,
 } from "@/types/restaurant";
 
 interface TastingSelection {
@@ -44,8 +43,8 @@ const TAG_FILTERS: { id: "all" | DishTag; label: string }[] = [
   { id: "popular", label: DISH_TAG_LABEL.popular },
   { id: "chef", label: DISH_TAG_LABEL.chef },
   { id: "vegetarian", label: DISH_TAG_LABEL.vegetarian },
+  { id: "gluten-free", label: DISH_TAG_LABEL["gluten-free"] },
   { id: "spicy", label: DISH_TAG_LABEL.spicy },
-  { id: "new", label: DISH_TAG_LABEL.new },
 ];
 
 /**
@@ -101,10 +100,10 @@ export function MenuPage() {
   const [searchParams] = useSearchParams();
   const tableParam = searchParams.get("masa") || searchParams.get("table");
 
-  const [categories, setCategories] = useState<MenuCategory[]>([]);
-  const [dishes, setDishes] = useState<DishItem[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const { categories, dishes } = useRestaurantStore();
+  const isLoading = false;
+  const errorMessage: string | null = null;
+  const loadMenu = useCallback(async () => {}, []);
 
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [activeTag, setActiveTag] = useState<"all" | DishTag>("all");
@@ -114,28 +113,6 @@ export function MenuPage() {
   const [tastingList, setTastingList] = useState<TastingSelection[]>([]);
   const [isTastingDrawerOpen, setIsTastingDrawerOpen] =
     useState<boolean>(false);
-
-  const loadMenu = useCallback(async () => {
-    setIsLoading(true);
-    setErrorMessage(null);
-    try {
-      const result = await fetchMenuCatalog();
-      setCategories(result.categories);
-      setDishes(result.dishes);
-    } catch (err) {
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : "Menü yüklenirken bağlantı hatası oluştu."
-      );
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void loadMenu();
-  }, [loadMenu]);
 
   const handleAddToTastingList = (dish: DishItem, portion: DishPortion) => {
     const key = `${dish.id}:${portion.id}`;

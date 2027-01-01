@@ -21,7 +21,7 @@ import {
   OPENING_HOURS,
   RESTAURANT_BRAND,
 } from "@/data/restaurantData";
-import { submitContactInquiry } from "@/services/restaurantService";
+import { useRestaurantStore } from "@/services/restaurantStore";
 import type { ContactSubmissionResult } from "@/types/restaurant";
 
 interface ContactErrors {
@@ -33,6 +33,7 @@ interface ContactErrors {
 
 export function ContactPage() {
   const isDesktop = useMediaQuery("(min-width: 900px)");
+  const { createContact } = useRestaurantStore();
 
   const [fullName, setFullName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
@@ -78,7 +79,7 @@ export function ContactPage() {
 
     setIsSending(true);
     try {
-      const result = await submitContactInquiry({
+      const result = await createContact({
         fullName: fullName.trim(),
         email: email.trim(),
         phone: phone.trim(),

@@ -1,82 +1,106 @@
 import type {
   AtmospherePillar,
   ChefProfile,
+  ContactRecord,
   DishItem,
   GalleryPhoto,
+  KitchenProcessStep,
   MenuCategory,
   OpeningScheduleRow,
+  ReservationRecord,
   RestaurantBrand,
+  StaffMember,
   Testimonial,
 } from "@/types/restaurant";
 
-export interface TastingCourse {
-  courseNumber: string;
-  title: string;
-  provenance: string;
-  pairing: string;
-}
-
 export const RESTAURANT_BRAND: RestaurantBrand = {
-  name: "Conqueror",
+  name: "Conqueror Karaköy",
   shortName: "CONQUEROR",
-  slogan: "Meşe Korunda Mevsimsel Anadolu Mutfağı",
+  slogan: "Akmeşe Ateşi, Taş Fırın ve Mevsimsel Anadolu Sofrası",
   heroSubheadline:
-    "Boğazkesen Caddesi'ndeki 1890 yapımı taş handa; Çanakkale akmeşe ateşi, küçük ölçekli üreticilerin mevsim mahsulleri ve yalın pişirme teknikleriyle kurgulanan akşam sofrası.",
+    "İstanbul Karaköy Boğazkesen'de; günlük yerel mahsuller, 400 derece taş fırın ve ağır odun ateşinde pişen imza tabaklarla sıcak bir gastronomi deneyimi.",
   heroImageUrl:
     "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=85",
-  introHeadline: "Coğrafyaya Sadık Malzeme, Sabırlı Ateş",
+  introHeadline: "Ateşin Sabrı, Toprağın Mevsimi",
   introParagraphs: [
-    "Conqueror, Karaköy'ün liman geçmişini taşıyan yüksek tonozlu bir taş yapıda, gösterişten uzak ve malzemenin kendi sesini koruyan bir mutfak anlayışıyla çalışır.",
-    "Menümüz sabit bir reçete defteri değil; Ege balıkçılarının sabah ağlarına, Trakya meralarına, Ayvalık zeytinliklerine ve Kazdağları'nın yabani mantar takvimine göre haftalık değişen canlı bir kayıttır.",
+    "Conqueror Karaköy, 1890 yapımı taş tonozlu bir liman hanının içinde, Anadolu'nun bereketli tedarik coğrafyasını açık odun ateşi ve taş fırın zanaatıyla buluşturmak için kuruldu.",
+    "Sabah erken saatlerde kıyı kooperatiflerinden ulaşan deniz mahsulleri, Trakya meralarından gelen dinlendirilmiş kesimler ve taş değirmen tahin-fıstık mahsulleri her gün mutfağımızda yeniden işlenir.",
   ],
   address: "Kemankeş Karamustafapaşa Mah. Boğazkesen Cad. No: 42, Karaköy, İstanbul",
-  district: "Boğazkesen No. 42 • Karaköy",
+  district: "Boğazkesen No. 42 · Karaköy / İstanbul",
   phone: "+90 (212) 244 14 53",
-  email: "masa@conqueroristanbul.com",
-  coordinatesLabel: "41°01'32\"K 28°58'42\"D — Tophane ve Karaköy İskelesi arası",
+  email: "sofra@conqueroristanbul.com",
+  coordinatesLabel: "41.0256° K, 28.9784° D — Karaköy İskelesi'ne 4 dakika yürüyüş mesafesi",
   googleMapsUrl: "https://maps.google.com/?q=41.0256,28.9784",
   dressCode: "Zarif Günlük (Smart Casual)",
-  valetInfo: "Akşam servisinde Boğazkesen kapısında vale hizmeti sunulmaktadır.",
+  valetInfo: "Akşam servisi boyunca Boğazkesen girişimizde vale hizmetimiz bulunur.",
 };
 
-export const TASTING_MENU_META = {
-  seasonTitle: "Kış Hasadı Tadım Menüsü",
-  availabilityNote: "Her akşam 18:30 – 21:30 arası tüm masa katılımıyla sunulur",
-  pricePerGuest: 3450,
-  pairingPrice: 1650,
-  currency: "₺",
+export const CULINARY_MARQUEE_HIGHLIGHTS: string[] = [
+  "Çanakkale Akmeşe Odun Fırını",
+  "Günlük Yerel Üretici Tedariki",
+  "35 Gün Tuz Odası Kuru Dinlendirme",
+  "Şefin Doğal Fermente Sosları",
+  "Ayvalık Erken Hasat Soğuk Sıkım",
+  "Gaziantep Erken Hasat Boz Fıstık",
+  "400°C Geleneksel Taş Tabanlı Fırın",
+];
+
+export const KITCHEN_TO_TABLE_PAIR = {
+  beforeLabel: "01 / Mutfakta Odun Ateşi & Hazırlık",
+  afterLabel: "02 / Sofrada İmza Sunum",
+  beforeImageUrl:
+    "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=85",
+  afterImageUrl:
+    "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=85",
+  caption:
+    "Görsel üzerinde gezinerek akmeşe ızgarasındaki hazırlıktan sofradaki bitmiş tabağa geçişi inceleyebilir, tıklayarak dalgayı tüm tuvale yayabilirsiniz.",
 };
 
-export const TASTING_COURSES: TastingCourse[] = [
+export const KITCHEN_PROCESS_STEPS: KitchenProcessStep[] = [
   {
-    courseNumber: "I",
-    title: "Köz Siyah İncir & Trakya Manda Burrata",
-    provenance: "Aydın inciri, erken hasat Ayvalık zeytinyağı, kavrulmuş boz fıstık",
-    pairing: "Eşleşme: Bergamot & soğuk demleme beyaz çay",
+    stepNumber: "01",
+    title: "Günlük Taze Tedarik",
+    subtitle: "06:30 — Üreticiden Mutfağa Kabul",
+    durationOrTemp: "42 Yerel Çiftlik & Kıyı Kooperatifi",
+    description:
+      "Her sabah Karaburun ve Bozcaada teknelerinden taze deniz mahsulleri, Kırklareli mandıralarından günlük manda sütü ürünleri ve yerel bostanlardan mevsim otları mutfağımıza ulaşır.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Taze yerel sebzeler ve günlük mutfak tedariki",
   },
   {
-    courseNumber: "II",
-    title: "Karaburun Ahtapotu & Tütsülü Nohut",
-    provenance: "Meşe közünde mühürlenmiş kol, kapari tomurcuğu, rezene yağı",
-    pairing: "Eşleşme: Urla Narince, tortusunda dinlenmiş",
+    stepNumber: "02",
+    title: "Usta Hazırlık",
+    subtitle: "10:00 — Zırh, Hamur & Marinasyon",
+    durationOrTemp: "El Açması Hamur & Doğal Dinlendirme",
+    description:
+      "Etlerimiz sinirlerinden ayrılıp elde zırhlanır, ekşi mayalı taş fırın hamurlarımız 48 saat soğuk fermantasyona bırakılır ve kemik sularımız kısık ocakta ağır ağır çektirilir.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Şefin tezgahta taze malzeme ve hamur hazırlığı",
   },
   {
-    courseNumber: "III",
-    title: "Kazdağları Porçini & El Açması Pappardelle",
-    provenance: "Organik yumurtalı hamur, 24 aylık olgun peynir, dağ kekiği",
-    pairing: "Eşleşme: Fermente kızılcık & biberiye şerbeti",
+    stepNumber: "03",
+    title: "Taş Fırın & Odun Ateşi",
+    subtitle: "18:00 — Akmeşe Koru ve 400°C Taş Taban",
+    durationOrTemp: "380°C – 420°C Meşe & Zeytin Odunu",
+    description:
+      "Çanakkale akmeşesi ve budama zeytin dallarıyla beslenen fırınımızda her malzeme kendi ideal ısısında mühürlenir; duman aroması ürünün doğal özünü örtmeden derinlik katar.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Odun ateşinde yüksek ısıda mühürlenen dinlendirilmiş et",
   },
   {
-    courseNumber: "IV",
-    title: "14 Saat Ağır Ateş Dana Kaburga",
-    provenance: "İsli kemer patlıcanı beğendi, nar ekşili kemik suyu çektirmesi",
-    pairing: "Eşleşme: Elazığ Öküzgözü – Boğazkere kupajı",
-  },
-  {
-    courseNumber: "V",
-    title: "Bozkır Tahini & Yanık Süt",
-    provenance: "Taş değirmen tahinli sıcak bitter fondan, yanık sütlü dondurma",
-    pairing: "Eşleşme: Çifte kavrulmuş Etiyopya espresso",
+    stepNumber: "04",
+    title: "Sıcak Sunum",
+    subtitle: "Servis Anı — El Tornası Seramiklerde Sofra",
+    durationOrTemp: "Isıtılmış Tabak & Masada Son Dokunuş",
+    description:
+      "Fırından ve ızgaradan çıkan tabaklar ısıtılmış el yapımı seramiklerde, erken hasat zeytinyağı ve taze baharat dokunuşlarıyla saniyeler içinde masanıza ulaştırılır.",
+    imageUrl:
+      "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Masada sıcak servis edilen imza restoran tabağı",
   },
 ];
 
@@ -85,25 +109,25 @@ export const OPENING_HOURS: OpeningScheduleRow[] = [
     id: "tue-thu",
     days: "Salı – Perşembe",
     hours: "12:00 – 15:30 / 18:30 – 23:30",
-    note: "Öğle à la carte ve akşam servisi",
+    note: "Öğle à la carte ve akşam odun ateşi servisi",
   },
   {
     id: "fri-sat",
     days: "Cuma – Cumartesi",
-    hours: "12:00 – 16:00 / 18:30 – 00:30",
-    note: "Açık ateş tezgahı ve tadım menüsü",
+    hours: "09:30 – 16:00 / 18:30 – 00:30",
+    note: "Hafta sonu taş fırın kahvaltısı ve akşam tadım servisi",
   },
   {
     id: "sun",
     days: "Pazar",
-    hours: "13:00 – 22:30",
-    note: "Kesintisiz Pazar sofrası",
+    hours: "09:30 – 22:30",
+    note: "Uzun Pazar kahvaltısı ve kesintisiz akşam sofrası",
   },
   {
     id: "mon",
     days: "Pazartesi",
     hours: "Kapalı",
-    note: "Tedarik ve mutfak hazırlık günü",
+    note: "Yerel üretici tedarik ve mutfak hazırlık günü",
   },
 ];
 
@@ -111,157 +135,39 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   {
     id: "baslangiclar",
     name: "Başlangıçlar",
-    description: "Soğuk sıkım zeytinyağlılar, artizan mandıra peynirleri ve sıcak paylaşımlıklar",
+    description: "Soğuk sıkım zeytinyağlılar, mandıra peynirleri ve köz başlangıçlar",
   },
   {
-    id: "odun-atesi",
-    name: "Odun Ateşi & Ana Tabaklar",
-    description: "Akmeşe korunda pişen kuru dinlendirilmiş etler ve kıyı balıkları",
+    id: "ana-yemekler",
+    name: "Ana Yemekler",
+    description: "Akmeşe korunda pişen dinlendirilmiş etler, zırh kebapları ve kıyı balıkları",
   },
   {
-    id: "makarna-risotto",
-    name: "Hamur & Tahıl",
-    description: "Sabah açılan yumurtalı makarnalar ve ağır ateşte bağlanan risottolar",
+    id: "tas-firin",
+    name: "Taş Fırın",
+    description: "48 saat ekşi mayalı hamurla 400°C taş tabanda pişen pideler ve güveçler",
   },
   {
     id: "tatlilar",
     name: "Tatlılar",
-    description: "Boz fıstık, taş değirmen tahini ve mevsim meyveleriyle hazırlanan finaller",
+    description: "Gaziantep boz fıstığı, Bozkır tahini ve taş fırın dokunuşlu tatlılar",
   },
   {
     id: "icecekler",
-    name: "İçecek Seçkisi",
-    description: "Ev yapımı botanik demlemeler, doğal fermantasyonlar ve kahveler",
+    name: "İçecekler",
+    description: "Ev yapımı botanik şerbetler, soğuk demlemeler ve özel kavrum kahveler",
   },
 ];
 
 export const MENU_DISHES: DishItem[] = [
   {
-    id: "dish-burrata-fig",
-    categoryId: "baslangiclar",
-    name: "Köz Siyah İncir & Manda Burrata",
-    shortDescription:
-      "Trakya manda burrata, taş fırında karamelize siyah incir, boz Antep fıstığı, yıllandırılmış balzamik.",
-    description:
-      "Her sabah Kırklareli mandırasından ulaşan taze manda burrata; odun fırınında kabuğu hafifçe yakılmış Aydın siyah inciri, kavrulmuş boz fıstık içi ve erken hasat Ayvalık zeytinyağı ile servis edilir.",
-    ingredients: [
-      "Manda Burrata",
-      "Aydın Siyah İnciri",
-      "Boz Antep Fıstığı",
-      "Yabani Roka",
-      "12 Yıllık Balzamik",
-    ],
-    allergens: ["Süt Ürünleri", "Antep Fıstığı"],
-    price: 540,
-    currency: "₺",
-    prepTimeMinutes: 10,
-    calories: 380,
-    imageUrl:
-      "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=1100&q=85",
-    tags: ["popular", "vegetarian"],
-    featuredOnHome: true,
-    portions: [
-      {
-        id: "single",
-        label: "Tek Kişilik Sunum (150g)",
-        description: "Ekşi mayalı kızarmış taş fırın ekmeği ile",
-        price: 540,
-      },
-      {
-        id: "sharing",
-        label: "Paylaşımlık Tabak (280g)",
-        description: "İki-üç kişilik burrata ve sıcak biberiyeli focaccia ile",
-        price: 860,
-      },
-    ],
-  },
-  {
-    id: "dish-grilled-octopus",
-    categoryId: "baslangiclar",
-    name: "Meşe Közünde Karaburun Ahtapotu",
-    shortDescription:
-      "İsli nohut püresi, közde mühürlenmiş ahtapot kolu, kapari çiçeği ve rezene yağı.",
-    description:
-      "Kendi suyunda ağır ateşte piştikten sonra meşe korunda dışına ince bir kabuk kazandırılan Ege ahtapotu; odun dumanıyla tütsülenmiş humus ve çıtır kapari tomurcuklarıyla sunulur.",
-    ingredients: [
-      "Karaburun Ahtapotu",
-      "İsli Nohut Püresi",
-      "Kapari Çiçeği",
-      "Rezene Yağı",
-      "Arpacık Soğan Turşusu",
-    ],
-    allergens: ["Deniz Ürünleri", "Susam"],
-    price: 720,
-    currency: "₺",
-    prepTimeMinutes: 14,
-    calories: 340,
-    imageUrl:
-      "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1100&q=85",
-    tags: ["chef", "popular"],
-    featuredOnHome: true,
-    chefRecommendationNote:
-      "Meşe dumanı ile deniz iyodunun dengesini en yalın haliyle gösteren sıcak başlangıcımız.",
-    portions: [
-      {
-        id: "starter",
-        label: "Başlangıç Porsiyonu (160g)",
-        description: "İsli nohut püresi yatağında tek kol",
-        price: 720,
-      },
-      {
-        id: "double",
-        label: "Masa Ortası Çift Kol (290g)",
-        description: "Paylaşıma uygun geniş sunum ve köz limon",
-        price: 1180,
-      },
-    ],
-  },
-  {
-    id: "dish-truffle-arancini",
-    categoryId: "baslangiclar",
-    name: "Porçini Mantarlı & Trüflü Arancini",
-    shortDescription:
-      "Kazdağları porçini mantarlı çıtır risotto topları, olgun parmesan emülsiyonu.",
-    description:
-      "Yabani mantar bulyonunda pişirilmiş carnaroli pirinci; ince galeta kabuğu altında erimiş peynir dolgusu ve 24 ay dinlendirilmiş parmesan kremasıyla sıcak servis edilir.",
-    ingredients: [
-      "Carnaroli Pirinci",
-      "Kazdağları Porçini Mantarı",
-      "Parmigiano Reggiano",
-      "Siyah Trüf",
-      "Dağ Kekiği",
-    ],
-    allergens: ["Gluten", "Süt Ürünleri", "Yumurta"],
-    price: 490,
-    currency: "₺",
-    prepTimeMinutes: 12,
-    calories: 450,
-    imageUrl:
-      "https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=1100&q=85",
-    tags: ["vegetarian"],
-    portions: [
-      {
-        id: "3pcs",
-        label: "3 Adet",
-        description: "Sıcak parmesan emülsiyonu üzerinde",
-        price: 490,
-      },
-      {
-        id: "5pcs",
-        label: "5 Adet (Paylaşımlık)",
-        description: "Masa ortası sunum ve taze trüf rendesi",
-        price: 760,
-      },
-    ],
-  },
-  {
     id: "dish-short-rib",
-    categoryId: "odun-atesi",
+    categoryId: "ana-yemekler",
     name: "14 Saat Ağır Ateş Dana Kaburga",
     shortDescription:
-      "Kemikli dana kaburga, köz kemer patlıcanı beğendi, nar ekşili kemik suyu çektirmesi.",
+      "Kemikli dana kaburga, isli kemer patlıcanı beğendi, nar özlü kemik suyu çektirmesi.",
     description:
-      "Düşük ısıda 14 saat boyunca kök sebzeler ve kendi iliğiyle pişen dana kaburga; meşe ateşinde közlenmiş patlıcan beğendi ve nar ekşisiyle dengelenmiş yoğun sos ile servis edilir.",
+      "Düşük ısıdaki odun fırınında 14 saat boyunca kök sebzelerle ağır ağır pişirilen dana kaburga; meşe közünde yakılmış patlıcan beğendi ve nar ekşisiyle dengelenmiş kemik suyu sosuyla sunulur.",
     ingredients: [
       "Dana Kaburga",
       "Köz Kemer Patlıcanı",
@@ -277,32 +183,218 @@ export const MENU_DISHES: DishItem[] = [
     imageUrl:
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1100&q=85",
     tags: ["popular", "chef"],
+    inStock: true,
+    isChefDailySpecial: true,
     featuredOnHome: true,
+    showcaseStage: {
+      kicker: "İMZA SAHNE 01 · AĞIR ATEŞ",
+      backdropWord: "ODUN ATEŞİ",
+      moodMode: "dark",
+      pairingNote: "14 saat meşe fırını · İsli kemer patlıcanı beğendi ile",
+    },
     chefRecommendationNote:
-      "Klasik beğendi dokusunu ağır ateşte çektirilmiş nar ekşili kemik suyuyla birleştiren evin temel tabağı.",
+      "Geleneksel beğendiyi ağır ateşte çektirilmiş nar ekşili kemik suyuyla dengeliyoruz.",
     portions: [
       {
         id: "std",
         label: "Standart Porsiyon (260g)",
-        description: "İsli beğendi ile tek kişilik servis",
+        description: "İsli beğendi yatağında tek kişilik servis",
         price: 1280,
       },
       {
         id: "grand",
-        label: "Bütün Kemikli Kaburga (520g)",
-        description: "İki kişilik masada kesim ve fırın kök sebzeler",
+        label: "Paylaşımlık Kemikli Kaburga (520g)",
+        description: "İki kişilik masada kesim ve fırın kök sebzeler ile",
         price: 2350,
       },
     ],
   },
   {
+    id: "dish-stone-oven-lamb",
+    categoryId: "tas-firin",
+    name: "Taş Fırında Kuzu İncik & İsli Firik",
+    shortDescription:
+      "Bakır güveçte ağır fırınlanmış Trakya kuzu incik, Gaziantep firik pilavı ve kavrulmuş badem.",
+    description:
+      "400 derecelik taş fırının dinlenen kor ısısında mühürlenip kendi suyunda lokum kıvamına getirilen kuzu incik; yeşil firik bulguru, kavrulmuş badem ve arpacık soğan ile servis edilir.",
+    ingredients: [
+      "Trakya Kuzu İncik",
+      "İsli Firik Bulguru",
+      "Kavrulmuş Badem",
+      "Arpacık Soğan",
+      "Dağ Kekiği",
+    ],
+    allergens: ["Gluten", "Badem"],
+    price: 1160,
+    currency: "₺",
+    prepTimeMinutes: 22,
+    calories: 810,
+    imageUrl:
+      "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=1100&q=85",
+    tags: ["chef", "popular"],
+    inStock: true,
+    isChefDailySpecial: true,
+    featuredOnHome: true,
+    showcaseStage: {
+      kicker: "İMZA SAHNE 02 · TAŞ TABAN 400°C",
+      backdropWord: "TAŞ FIRIN",
+      moodMode: "light",
+      pairingNote: "Bakır sahanda ağır fırınlama · Antep isli firik bulguru",
+    },
+    portions: [
+      {
+        id: "single",
+        label: "Tek Kişilik Bakır Sahan (280g)",
+        description: "İsli firik pilavı üzerinde bütün incik",
+        price: 1160,
+      },
+      {
+        id: "table",
+        label: "Masa Ortası Güveç (580g)",
+        description: "İki-üç kişilik paylaşımlık çift incik sunumu",
+        price: 2150,
+      },
+    ],
+  },
+  {
+    id: "dish-grilled-octopus",
+    categoryId: "baslangiclar",
+    name: "Meşe Közünde Karaburun Ahtapotu",
+    shortDescription:
+      "İsli nohut püresi, közde mühürlenmiş ahtapot kolu, kapari çiçeği ve rezene yağı.",
+    description:
+      "Ağır ateşte yumuşatıldıktan sonra meşe korunda dışına çıtır kabuk kazandırılan Ege ahtapotu; odun dumanıyla tütsülenmiş humus ve rezene aromalı soğuk sıkım zeytinyağı ile.",
+    ingredients: [
+      "Karaburun Ahtapotu",
+      "İsli Nohut Püresi",
+      "Kapari Çiçeği",
+      "Rezene Yağı",
+      "Kırmızı Soğan Turşusu",
+    ],
+    allergens: ["Deniz Ürünleri", "Susam"],
+    price: 740,
+    currency: "₺",
+    prepTimeMinutes: 14,
+    calories: 340,
+    imageUrl:
+      "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1100&q=85",
+    tags: ["chef", "gluten-free"],
+    inStock: true,
+    featuredOnHome: true,
+    showcaseStage: {
+      kicker: "İMZA SAHNE 03 · KIYI & KÖZ",
+      backdropWord: "KARABURUN",
+      moodMode: "dark",
+      pairingNote: "Glutensiz deniz başlangıcı · Erken hasat rezene yağı",
+    },
+    portions: [
+      {
+        id: "starter",
+        label: "Başlangıç Porsiyonu (160g)",
+        description: "İsli nohut püresi üzerinde tek kol",
+        price: 740,
+      },
+      {
+        id: "double",
+        label: "Paylaşımlık Çift Kol (290g)",
+        description: "Masa ortası geniş sunum ve köz limon",
+        price: 1220,
+      },
+    ],
+  },
+  {
+    id: "dish-burrata-fig",
+    categoryId: "baslangiclar",
+    name: "Köz Siyah İncir & Manda Burrata",
+    shortDescription:
+      "Kırklareli manda burrata, taş fırında karamelize siyah incir, boz Antep fıstığı ve yıllandırılmış balzamik.",
+    description:
+      "Her sabah Trakya'dan ulaşan taze manda burrata; odun fırınında hafifçe karamelize edilmiş Aydın siyah inciri, kavrulmuş boz fıstık içi ve erken hasat Ayvalık zeytinyağı ile servis edilir.",
+    ingredients: [
+      "Manda Burrata",
+      "Aydın Siyah İnciri",
+      "Boz Antep Fıstığı",
+      "Yabani Roka",
+      "12 Yıllık Balzamik",
+    ],
+    allergens: ["Süt Ürünleri", "Antep Fıstığı"],
+    price: 560,
+    currency: "₺",
+    prepTimeMinutes: 10,
+    calories: 380,
+    imageUrl:
+      "https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=1100&q=85",
+    tags: ["popular", "vegetarian", "gluten-free"],
+    inStock: true,
+    featuredOnHome: true,
+    showcaseStage: {
+      kicker: "İMZA SAHNE 04 · MANDIRA & BOSTAN",
+      backdropWord: "MEVSİM HASADI",
+      moodMode: "light",
+      pairingNote: "Kırklareli manda sütü · Karamelize Aydın inciri",
+    },
+    portions: [
+      {
+        id: "single",
+        label: "Tek Kişilik Sunum (150g)",
+        description: "Glutensiz veya ekşi mayalı kızarmış ekmek tercihiyle",
+        price: 560,
+      },
+      {
+        id: "sharing",
+        label: "Paylaşımlık Tabak (280g)",
+        description: "İki-üç kişilik burrata ve sıcak taş fırın focaccia ile",
+        price: 880,
+      },
+    ],
+  },
+  {
+    id: "dish-spicy-shrimp-casserole",
+    categoryId: "baslangiclar",
+    name: "Taş Fırında Acılı Tereyağlı Karides",
+    shortDescription:
+      "Toprak güveçte yayık tereyağı, konfi sarımsak ve pul Arnavut biberiyle fokurdayan Ege karidesi.",
+    description:
+      "Odun fırınının yüksek ısısında toprak sahanda pişirilen çimçim Ege karidesleri; kavrulmuş sarımsak dilimleri, kurutulmuş Arnavut biberi ve limon kabuğu rendesiyle sunulur.",
+    ingredients: [
+      "Ege Karidesi",
+      "Yayık Tereyağı",
+      "Arnavut Biberi",
+      "Konfi Sarımsak",
+      "Taze Kişniş",
+    ],
+    allergens: ["Kabuklu Deniz Ürünleri", "Süt Ürünleri"],
+    price: 620,
+    currency: "₺",
+    prepTimeMinutes: 12,
+    calories: 430,
+    imageUrl:
+      "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1100&q=85",
+    tags: ["spicy", "gluten-free"],
+    inStock: true,
+    portions: [
+      {
+        id: "std",
+        label: "Başlangıç Güveç (180g)",
+        description: "Sıcak toprak sahanda servis",
+        price: 620,
+      },
+      {
+        id: "large",
+        label: "Paylaşımlık Büyük Sahan (310g)",
+        description: "İki kişilik bol karidesli sunum",
+        price: 960,
+      },
+    ],
+  },
+  {
     id: "dish-dry-aged-ribeye",
-    categoryId: "odun-atesi",
+    categoryId: "ana-yemekler",
     name: "35 Gün Dinlendirilmiş Meşe Izgara Antrikot",
     shortDescription:
-      "Tuz odasında 35 gün kuru dinlendirilmiş antrikot, sarımsak konfi, bebek patates.",
+      "Tuz odasında 35 gün kuru dinlendirilmiş antrikot, sarımsak konfi, bebek patates ve taze otlu sos.",
     description:
-      "Özel nem ve sıcaklık kontrollü tuz odamızda 35 gün dinlendirilen Trakya antrikotu; akmeşe korunda mühürlenerek fırın sarımsak konfi ve yabani ot sosuyla sunulur.",
+      "Himalaya tuzu bloklarıyla kaplı odamızda 35 gün dinlendirilen yüksek mermer dokulu dana antrikot; akmeşe korunda mühürlenerek fırın sarımsak konfiyle sunulur.",
     ingredients: [
       "35 Gün Dry-Aged Antrikot",
       "Bebek Patates",
@@ -317,7 +409,8 @@ export const MENU_DISHES: DishItem[] = [
     calories: 860,
     imageUrl:
       "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1100&q=85",
-    tags: ["popular"],
+    tags: ["popular", "gluten-free"],
+    inStock: true,
     portions: [
       {
         id: "320g",
@@ -327,25 +420,64 @@ export const MENU_DISHES: DishItem[] = [
       },
       {
         id: "480g",
-        label: "480g Kemikli Côte de Bœuf",
+        label: "480g Kemikli Özel Kesim",
         description: "Kalın kemikli kesim ve köz kuşkonmaz ile",
         price: 2190,
       },
     ],
   },
   {
+    id: "dish-zirh-kebap",
+    categoryId: "ana-yemekler",
+    name: "Zırh Kuzusu & Urfa İsotlu Kebap",
+    shortDescription:
+      "Elde zırhlanmış Trakya kuzusu, güneşte kurutulmuş Urfa isotu, köz arpacık soğan ve sıcak lavaş.",
+    description:
+      "Sinirleri tek tek ayıklanıp elde zırhlanan kuzu ve dana eti harmanı; Urfa isot biberiyle dinlendirilip meşe korunda pişirilir, sumaklı mor soğan ve taş fırın lavaşıyla servis edilir.",
+    ingredients: [
+      "Zırh Kuzu Eti",
+      "Urfa İsot Biberi",
+      "Köz Domates & Biber",
+      "Sumaklı Mor Soğan",
+      "Taş Fırın Lavaş",
+    ],
+    allergens: ["Gluten"],
+    price: 960,
+    currency: "₺",
+    prepTimeMinutes: 18,
+    calories: 720,
+    imageUrl:
+      "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=1100&q=85",
+    tags: ["spicy", "popular"],
+    inStock: true,
+    portions: [
+      {
+        id: "1p",
+        label: "Standart Porsiyon (200g)",
+        description: "Köz garnitür ve sıcak lavaş ile",
+        price: 960,
+      },
+      {
+        id: "1.5p",
+        label: "1,5 Porsiyon Şef Servisi (300g)",
+        description: "Ekstra şiş ve köz patlıcan söğürme ile",
+        price: 1340,
+      },
+    ],
+  },
+  {
     id: "dish-sea-bass",
-    categoryId: "odun-atesi",
+    categoryId: "ana-yemekler",
     name: "Safran Emülsiyonlu Olta Deniz Levreği",
     shortDescription:
-      "Günlük olta levreği, karamelize rezene kalbi, Ege deniz börülcesi ve safranlı sos.",
+      "Günlük olta levreği fileto, karamelize rezene, Ege deniz börülcesi ve safranlı limon sosu.",
     description:
-      "Derisi çıtır kalacak biçimde mühürlenmiş doğal olta levreği; ılık deniz börülcesi, fırın rezene ve safranlı limon-tereyağı emülsiyonu eşliğinde sunulur.",
+      "Derisi çıtır kalacak biçimde mühürlenmiş doğal olta levreği; ılık deniz börülcesi, fırın rezene kalbi ve safranlı limon emülsiyonu eşliğinde servis edilir.",
     ingredients: [
       "Olta Deniz Levreği",
       "Deniz Börülcesi",
       "Köz Rezene",
-      "Safranlı Tereyağı Emülsiyonu",
+      "Safranlı Emülsiyon",
       "Sızma Zeytinyağı",
     ],
     allergens: ["Balık", "Süt Ürünleri"],
@@ -355,11 +487,12 @@ export const MENU_DISHES: DishItem[] = [
     calories: 530,
     imageUrl:
       "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1100&q=85",
-    tags: ["chef"],
+    tags: ["gluten-free"],
+    inStock: true,
     portions: [
       {
         id: "fillet",
-        label: "Fileto Sunum (220g)",
+        label: "Tek Fileto (220g)",
         description: "Deniz börülcesi ve köz rezene üzerinde",
         price: 1190,
       },
@@ -372,116 +505,81 @@ export const MENU_DISHES: DishItem[] = [
     ],
   },
   {
-    id: "dish-spicy-lamb-skewers",
-    categoryId: "odun-atesi",
-    name: "Zırh Kuzusu & Urfa İsotlu Şiş",
+    id: "dish-truffle-mushroom-pide",
+    categoryId: "tas-firin",
+    name: "Yabani Mantarlı & Trüflü Ekşi Maya Taş Fırın Pide",
     shortDescription:
-      "Zırhta çekilmiş Trakya kuzusu, güneşte kurutulmuş Urfa isotu, köz arpacık soğan, ekşi mayalı lavaş.",
+      "48 saat soğuk mayalı çıtır hamur, Kazdağları mantarları, Bergama tulumu ve siyah trüf yağı.",
     description:
-      "Sinirleri ayıklanıp elde zırhlanan kuzu eti, yalnızca tuz ve Urfa isotuyla dinlendirilip meşe ateşinde pişirilir; sumaklı soğan ve taş fırın lavaşıyla servis edilir.",
+      "Atalık buğday unuyla 48 saat soğuk fermente edilen ince ve çıtır hamur; kestane ve istiridye mantarları, olgun Bergama tulumu, taze kekik ve siyah trüf dokunuşuyla 400°C taş tabanda pişirilir.",
     ingredients: [
-      "Zırh Trakya Kuzusu",
-      "Urfa İsot Biberi",
-      "Köz Arpacık Soğan",
-      "Sumaklı Mor Soğan",
-      "Ekşi Mayalı Lavaş",
+      "48 Saat Ekşi Mayalı Hamur",
+      "Kestane & İstiridye Mantarı",
+      "Bergama Tulumu",
+      "Siyah Trüf Yağı",
+      "Dağ Kekiği",
     ],
-    allergens: ["Gluten"],
-    price: 980,
+    allergens: ["Gluten", "Süt Ürünleri"],
+    price: 680,
     currency: "₺",
-    prepTimeMinutes: 18,
-    calories: 720,
+    prepTimeMinutes: 14,
+    calories: 640,
     imageUrl:
-      "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=1100&q=85",
-    tags: ["spicy"],
+      "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1100&q=85",
+    tags: ["vegetarian", "popular"],
+    inStock: true,
+    isChefDailySpecial: true,
     portions: [
       {
-        id: "1p",
-        label: "Standart Porsiyon (200g)",
-        description: "Köz arpacık soğan ve lavaş ile",
-        price: 980,
+        id: "std",
+        label: "Tam Boy Taş Fırın (6 Dilim)",
+        description: "İnce çıtır kenarlı klasik sunum",
+        price: 680,
       },
       {
-        id: "1.5p",
-        label: "Duble Şiş (300g)",
-        description: "Üç şiş sunum ve köz biber ile",
-        price: 1360,
+        id: "extra-truffle",
+        label: "Taze Mevsim Trüfü Rendeli",
+        description: "Masada taze siyah trüf dilimleri ilavesiyle",
+        price: 890,
       },
     ],
   },
   {
-    id: "dish-pappardelle-ragu",
-    categoryId: "makarna-risotto",
-    name: "El Açması Pappardelle & Kuzu Ragu",
+    id: "dish-kavurma-pide",
+    categoryId: "tas-firin",
+    name: "Odun Ateşinde Ağır Pişmiş Tiftik Etli Pide",
     shortDescription:
-      "Organik yumurtalı taze pappardelle, 8 saat pişmiş tiftik kuzu ragu, olgun pecorino.",
+      "Ağır ateş dana tiftik, karamelize arpacık soğan, Kars gravyeri ve köy tereyağı.",
     description:
-      "Her sabah mutfağımızda açılan geniş şerit pappardelle; kök sebzeler ve biberiye ile sekiz saat boyunca ağır ateşte pişen kuzu ragu ile bağlanır.",
+      "Ekşi mayalı taş fırın hamuru üzerinde ağır ateşte lif lif ayrılmış dana kaburga eti, erimiş Kars gravyeri ve fırın çıkışında sürülen yayık tereyağı ile sıcak servis edilir.",
     ingredients: [
-      "El Açması Pappardelle",
-      "Tiftik Kuzu Ragu",
-      "Tarla Domatesi",
-      "Pecorino",
-      "Taze Fesleğen",
+      "Ekşi Mayalı Hamur",
+      "Dana Tiftik Eti",
+      "Kars Gravyeri",
+      "Karamelize Soğan",
+      "Yayık Tereyağı",
     ],
-    allergens: ["Gluten", "Yumurta", "Süt Ürünleri"],
-    price: 820,
+    allergens: ["Gluten", "Süt Ürünleri"],
+    price: 790,
     currency: "₺",
-    prepTimeMinutes: 16,
-    calories: 660,
+    prepTimeMinutes: 15,
+    calories: 760,
     imageUrl:
-      "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=1100&q=85",
+      "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1100&q=85",
     tags: ["popular"],
+    inStock: true,
     portions: [
       {
-        id: "starter-size",
-        label: "Ara Sıcak Porsiyonu (140g)",
-        description: "Ana yemek öncesi tadım boyutu",
-        price: 640,
+        id: "classic",
+        label: "Standart Taş Fırın",
+        description: "Kars gravyeri ve yayık tereyağı ile",
+        price: 790,
       },
       {
-        id: "main-size",
-        label: "Ana Yemek Porsiyonu (230g)",
-        description: "Tam porsiyon servis",
-        price: 820,
-      },
-    ],
-  },
-  {
-    id: "dish-asparagus-risotto",
-    categoryId: "makarna-risotto",
-    name: "Kuşkonmaz & Kestane Mantarlı Risotto",
-    shortDescription:
-      "Sebze suyunda bağlanmış carnaroli pirinci, köz kuşkonmaz uçları, limon kekiği.",
-    description:
-      "Kavrulmuş sebze bulyonunda yavaşça pişirilen carnaroli pirinci; meşe ızgarasında iz almış taze kuşkonmaz, kestane mantarı ve soğuk sıkım zeytinyağı ile.",
-    ingredients: [
-      "Carnaroli Pirinci",
-      "Yeşil Kuşkonmaz",
-      "Kestane Mantarı",
-      "Limon Kekiği",
-      "Erken Hasat Zeytinyağı",
-    ],
-    allergens: [],
-    price: 760,
-    currency: "₺",
-    prepTimeMinutes: 18,
-    calories: 490,
-    imageUrl:
-      "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=1100&q=85",
-    tags: ["vegetarian", "new"],
-    portions: [
-      {
-        id: "vegan",
-        label: "Saf Zeytinyağlı (Bitkisel)",
-        description: "Süt ürünü kullanılmadan bağlanan klasik tabak",
-        price: 760,
-      },
-      {
-        id: "truffle-parmesan",
-        label: "Olgun Parmesan & Siyah Trüf İlaveli",
-        description: "24 aylık parmesan ve taze siyah trüf dilimleri ile",
-        price: 940,
+        id: "egg",
+        label: "Organik Köy Yumurtalı",
+        description: "Fırın çıkışına yakın ortasında serbest gezen yumurta ile",
+        price: 850,
       },
     ],
   },
@@ -492,7 +590,7 @@ export const MENU_DISHES: DishItem[] = [
     shortDescription:
       "Karamelize kabuklu akışkan cheesecake, taş değirmen Gaziantep boz fıstık pralini.",
     description:
-      "Yüksek ısıda kısa sürede fırınlanarak merkezi kremsi bırakılan cheesecake; yanında katkısız çekilmiş ılık boz Antep fıstığı pralini ile sunulur.",
+      "Yüksek ısıda kısa sürede fırınlanarak merkezi ipeksi bırakılan cheesecake; masada üzerine gezdirilen ılık katkısız boz Antep fıstığı pralini ile sunulur.",
     ingredients: [
       "Taze Krem Peynir",
       "Boz Antep Fıstığı Pralini",
@@ -506,11 +604,12 @@ export const MENU_DISHES: DishItem[] = [
     calories: 520,
     imageUrl:
       "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=1100&q=85",
-    tags: ["popular", "vegetarian"],
+    tags: ["popular", "vegetarian", "gluten-free"],
+    inStock: true,
     portions: [
       {
         id: "slice",
-        label: "Klasik Dilim",
+        label: "Tek Kişilik Dilim",
         description: "Ilık boz fıstık pralini ile",
         price: 440,
       },
@@ -527,9 +626,9 @@ export const MENU_DISHES: DishItem[] = [
     categoryId: "tatlilar",
     name: "Bozkır Tahinli Sıcak Bitter Fondan",
     shortDescription:
-      "%70 bitter çikolata ve çifte kavrulmuş tahinli sıcak kek, susam kıtırı, yanık sütlü dondurma.",
+      "%70 bitter çikolata ve çifte kavrulmuş tahinli sıcak kek, susam krokan, yanık sütlü dondurma.",
     description:
-      "Sipariş üzerine 14 dakikada taze fırınlanan akışkan kalpli bitter çikolata ve Konya Bozkır tahini fondanı; kavrulmuş susam yaprağı ve dondurma ile.",
+      "Sipariş üzerine 14 dakikada taş fırın sıcaklığında pişirilen akışkan kalpli bitter çikolata ve Konya Bozkır tahini fondanı; kavrulmuş susam yaprağı ve dondurma ile.",
     ingredients: [
       "%70 Bitter Çikolata",
       "Bozkır Tahini",
@@ -544,6 +643,7 @@ export const MENU_DISHES: DishItem[] = [
     imageUrl:
       "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1100&q=85",
     tags: ["chef", "vegetarian"],
+    inStock: true,
     portions: [
       {
         id: "single",
@@ -562,11 +662,11 @@ export const MENU_DISHES: DishItem[] = [
   {
     id: "dish-hibiscus-elixir",
     categoryId: "icecekler",
-    name: "Soğuk Demleme Hibiskus & Bergamot",
+    name: "Soğuk Demleme Hibiskus & Bergamot Şerbeti",
     shortDescription:
-      "12 saat demlenmiş hibiskus yaprağı, Akdeniz bergamot kabuğu, misket limonu, biberiye.",
+      "12 saat demlenmiş hibiskus yaprağı, Akdeniz bergamot kabuğu, misket limonu ve taze biberiye.",
     description:
-      "Yemek eşleşmeleri için şeker ilavesiz kurgulanan botanik demleme; bergamot yağı aroması ve ince kabarcıklı doğal kaynak suyu ile dengelenir.",
+      "Odun ateşi tabaklarıyla eşleşmek üzere rafine şeker kullanılmadan demlenen botanik şerbet; bergamot aroması ve doğal kaynak suyu ile dengelenir.",
     ingredients: [
       "Hibiskus Çiçeği",
       "Bergamot Kabuğu",
@@ -580,12 +680,13 @@ export const MENU_DISHES: DishItem[] = [
     calories: 85,
     imageUrl:
       "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1100&q=85",
-    tags: ["new"],
+    tags: ["vegetarian", "gluten-free"],
+    inStock: true,
     portions: [
       {
         id: "glass",
         label: "Kadeh (300 ml)",
-        description: "Tek kişilik servis",
+        description: "Tek kişilik soğuk sunum",
         price: 260,
       },
       {
@@ -603,7 +704,7 @@ export const MENU_DISHES: DishItem[] = [
     shortDescription:
       "Çift çekim Etiyopya espresso, artizan vanilyalı gelato ve kavrulmuş fıstık içi.",
     description:
-      "Taze kavrulmuş tek kökenli Etiyopya çekirdeklerinden çekilen sıcak espresso, ev yapımı vanilyalı gelato ve kavrulmuş boz fıstık parçalarıyla sunulur.",
+      "Taze kavrulmuş Etiyopya çekirdeklerinden çekilen sıcak double espresso, ev yapımı vanilyalı gelato ve kavrulmuş boz fıstık parçalarıyla sunulur.",
     ingredients: [
       "Double Espresso",
       "Vanilyalı Gelato",
@@ -616,7 +717,8 @@ export const MENU_DISHES: DishItem[] = [
     calories: 210,
     imageUrl:
       "https://images.unsplash.com/photo-1579992357154-faf4bde95b3d?auto=format&fit=crop&w=1100&q=85",
-    tags: ["vegetarian"],
+    tags: ["vegetarian", "gluten-free"],
+    inStock: true,
     portions: [
       {
         id: "classic",
@@ -640,15 +742,15 @@ export const CHEF_PROFILE: ChefProfile = {
   portraitUrl:
     "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1100&q=85",
   quote:
-    "İyi mutfak gürültü yapmaz; doğru mevsimde hasat edilmiş bir malzemenin ateşle kurduğu sakin ilişkiden doğar.",
+    "İyi mutfak gürültü yapmaz; doğru mevsimde hasat edilmiş bir malzemenin taş fırın ve meşe koruyla kurduğu sakin ilişkiden doğar.",
   biography: [
-    "İstanbul doğumlu Kerem Soylu, Paris'in 11. bölgesindeki mevsim odaklı bistrolarda ve Londra Mayfair'deki açık ateş mutfaklarında on bir yıl çalıştıktan sonra 2023 sonbaharında Karaköy'e döndü.",
-    "Boğazkesen'deki bu tarihi taş handa kurduğu mutfakta; küçük ölçekli yerel çiftçiler, geleneksel mandıralar ve kıyı balıkçılarıyla doğrudan çalışarak Anadolu malzeme belleğini çağdaş tekniklerle kayda geçiriyor.",
+    "İstanbul doğumlu Kerem Soylu, Paris ve Londra'daki açık ateş odaklı mutfaklarda on bir yıl çalıştıktan sonra 2023 sonbaharında Karaköy Boğazkesen'e döndü.",
+    "1890 yapımı bu tarihi taş handa; küçük ölçekli yerel çiftçiler, geleneksel mandıralar ve kıyı balıkçılarıyla doğrudan çalışarak Anadolu malzeme belleğini çağdaş tekniklerle kayda geçiriyor.",
   ],
   credentials: [
-    "Paris & Londra Mutfakları — 2012–2023",
+    "Paris & Londra Açık Ateş Mutfakları — 2012–2023",
     "Doğrudan Tedarik — 42 Yerel Çiftlik, Mandıra ve Kıyı Kooperatifi",
-    "Mutfak Disiplini — Açık Akmeşe Izgarası & Doğal Fermantasyon Kileri",
+    "Mutfak Disiplini — Akmeşe Izgarası, 400°C Taş Fırın & Doğal Fermantasyon",
   ],
 };
 
@@ -656,9 +758,9 @@ export const ATMOSPHERE_PILLARS: AtmospherePillar[] = [
   {
     id: "hearth",
     title: "Açık Ateş Tezgahı",
-    subtitle: "12 Koltuk • Mutfak Karşısı",
+    subtitle: "12 Koltuk · Ocak Karşısı",
     description:
-      "Bakır davlumbazlı akmeşe ızgarasının hemen karşısında konumlanan yüksek ceviz tezgah; ateşin ritmini ve tabakların son dokunuşlarını doğrudan izlemek isteyen misafirler için ayrılmıştır.",
+      "Bakır davlumbazlı akmeşe ızgarasının ve taş fırının hemen karşısında konumlanan ceviz tezgah; ateşin ritmini ve tabakların son dokunuşlarını yakından izlemek isteyen misafirler için ayrılmıştır.",
   },
   {
     id: "hall",
@@ -668,11 +770,11 @@ export const ATMOSPHERE_PILLARS: AtmospherePillar[] = [
       "Orijinal Horasan harçlı duvarlar, doğal keten örtüler, el tornası seramikler ve ses yutucu akustik düzenlemeyle uzun akşam yemeklerine dingin bir zemin sunar.",
   },
   {
-    id: "terrace",
-    title: "Mahzen Tadım Odası",
-    subtitle: "8–16 Misafir • Özel Sofralar",
+    id: "cellar",
+    title: "Mahzen Özel Davet Odası",
+    subtitle: "8–16 Misafir · Kapalı Sofra",
     description:
-      "Alt kattaki taş kemerli eski şarap mahzeni; tek bir masa etrafında özel kutlamalar, tadım davetleri ve kapalı grup yemekleri için bağımsız servis ekibiyle hizmet verir.",
+      "Alt kattaki taş kemerli eski mahzen; tek bir uzun masa etrafında özel kutlamalar, tadım davetleri ve iş yemekleri için bağımsız servis ekibiyle hizmet verir.",
   },
 ];
 
@@ -680,7 +782,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "gal-1",
     src: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85",
-    alt: "Conqueror taş kemerli ana yemek salonu ve akşam aydınlatması",
+    alt: "Conqueror taş kemerli ana yemek salonu",
     title: "Ana Yemek Salonu",
     caption: "1890 yapımı taş tonozlar altında masalar arası geniş mesafeli akşam düzeni.",
     category: "Mekan",
@@ -689,14 +791,14 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     id: "gal-2",
     src: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=85",
     alt: "Açık meşe ateşi mutfağı ve servis pası",
-    title: "Açık Ateş ve Servis Pası",
+    title: "Açık Ateş ve Taş Fırın Pası",
     caption: "Akşam servisi boyunca canlı çalışan akmeşe ızgarası ve tabaklama tezgahı.",
     category: "Mutfak",
   },
   {
     id: "gal-3",
     src: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=85",
-    alt: "14 saat ağır ateş dana kaburga ve köz patlıcan beğendi",
+    alt: "14 saat ağır ateş dana kaburga sunumu",
     title: "14 Saat Dana Kaburga",
     caption: "İsli kemer patlıcanı beğendi üzerinde ağır ateş kaburga.",
     category: "Tabaklar",
@@ -704,7 +806,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "gal-4",
     src: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1400&q=85",
-    alt: "Mahzen özel tadım odası sofra kurgusu",
+    alt: "Mahzen özel tadım odası masa düzeni",
     title: "Mahzen Özel Oda",
     caption: "On altı misafire kadar tek masa etrafında kurgulanan özel davet salonu.",
     category: "Mekan",
@@ -712,45 +814,176 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: "gal-5",
     src: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1400&q=85",
-    alt: "Meşe korunda dinlendirilmiş antrikot mühürleme anı",
+    alt: "Meşe korunda dinlendirilmiş antrikot pişirme anı",
     title: "Akmeşe Koru",
     caption: "35 gün tuz odasında dinlendirilmiş antrikotun yüksek ısıda mühürlenmesi.",
     category: "Mutfak",
   },
   {
     id: "gal-6",
-    src: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1400&q=85",
-    alt: "Soğuk demleme botanik eşleşme sunumu",
-    title: "Botanik Eşleşmeler",
-    caption: "Mevsim otları ve narenciye kabuklarıyla hazırlanan soğuk demlemeler.",
+    src: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1400&q=85",
+    alt: "400 derece taş fırından çıkan ekşi mayalı pide",
+    title: "400°C Taş Taban",
+    caption: "48 saat soğuk fermente hamurla pişirilen yabani mantarlı taş fırın lezzeti.",
     category: "Tabaklar",
   },
 ];
 
 export const TESTIMONIALS: Testimonial[] = [
   {
-    id: "test-1",
+    id: "rev-1",
     guestName: "Selin Karahan",
     guestTitle: "Gastronomi Yazarı",
-    visitContext: "Kış Tadım Menüsü",
+    category: "Akşam Yemeği",
+    visitDate: "Aralık 2026",
     quote:
-      "Karaköy'de uzun süredir bu kadar sakin ve kendinden emin bir mutfak görmemiştim. İddiasını dekorla değil, on dört saat pişmiş kaburganın altındaki isli beğendinin dengesiyle ortaya koyuyor.",
+      "Karaköy'de uzun süredir bu kadar sakin ve kendinden emin bir mutfak görmemiştim. 14 saat pişmiş kaburganın altındaki isli beğendinin dengesi çok iyi çalışılmış.",
   },
   {
-    id: "test-2",
+    id: "rev-2",
     guestName: "Emre Yalçın",
     guestTitle: "Mimar",
-    visitContext: "Akşam Servisi",
+    category: "Akşam Yemeği",
+    visitDate: "Kasım 2026",
     quote:
-      "Taş tonozların akustiği öyle iyi korunmuş ki salon doluyken bile masanızdaki sohbeti sesinizi yükseltmeden sürdürebiliyorsunuz. Açık ateş tezgahını izlemek başlı başına bir ritüel.",
+      "Taş tonozların akustiği öyle dengeli korunmuş ki salon doluyken bile masanızdaki sohbeti sesinizi yükseltmeden sürdürebiliyorsunuz. Açık ateş tezgahını izlemek başlı başına keyif.",
   },
   {
-    id: "test-3",
-    guestName: "Defne Sönmez",
-    guestTitle: "Şarap & Eşleşme Danışmanı",
-    visitContext: "Mahzen Tadım Odası",
+    id: "rev-3",
+    guestName: "Zeynep & Mert Aydın",
+    guestTitle: "Müdavim Misafir",
+    category: "Kahvaltı",
+    visitDate: "Aralık 2026",
     quote:
-      "Karaburun ahtapotundaki hafif meşe isi ile yerli üzüm seçkilerinin uyumu çok iyi çalışılmış. Malzemenin nereden geldiğini bilen, abartısız bir İstanbul sofrası.",
+      "Cumartesi sabahı taş fırından sıcak çıkan ekşi mayalı pideler, Kırklareli kaymağı ve erken hasat Ayvalık zeytinyağıyla İstanbul'daki en nitelikli hafta sonu kahvaltı sofrası.",
+  },
+  {
+    id: "rev-4",
+    guestName: "Canan Demirtaş",
+    guestTitle: "Editör",
+    category: "Kahvaltı",
+    visitDate: "Ekim 2026",
+    quote:
+      "Serpme karmaşası yerine her ürünün hangi köyden geldiği belli olan özenli bir sabah menüsü kurmuşlar. Odun fırınında pişen sıcak otlu börek ve demleme çay harikaydı.",
+  },
+  {
+    id: "rev-5",
+    guestName: "Murat Erdem",
+    guestTitle: "Yönetici Ortak",
+    category: "Özel Davet",
+    visitDate: "Aralık 2026",
+    quote:
+      "On iki kişilik yurt dışı heyetimizi alt kattaki mahzen odasında ağırladık. Taş fırın kuzu incik ve boz fıstıklı San Sebastian tüm masadan tam not aldı.",
+  },
+  {
+    id: "rev-6",
+    guestName: "Defne Sönmez",
+    guestTitle: "Etkinlik Küratörü",
+    category: "Özel Davet",
+    visitDate: "Kasım 2026",
+    quote:
+      "Yıldönümü yemeğimiz için mahzen bölümünü seçtik. Servis ekibinin her tabağın hikayesini abartısız ve bilgili bir dille aktarması geceyi unutulmaz kıldı.",
+  },
+];
+
+export const INITIAL_RESERVATIONS: ReservationRecord[] = [
+  {
+    id: "res-101",
+    referenceCode: "CNQ-0103-4821",
+    fullName: "Ahmet Vural",
+    email: "ahmet.vural@ornek.com",
+    phone: "0532 411 22 90",
+    date: "2027-01-03",
+    time: "19:30",
+    guests: "4",
+    seatingArea: "main-hall",
+    specialRequests: "Pencere kenarı sakin masa, 1 misafirimiz glutensiz besleniyor.",
+    status: "onaylandi",
+    submittedAt: "2027-01-01T14:20:00.000Z",
+  },
+  {
+    id: "res-102",
+    referenceCode: "CNQ-0104-7390",
+    fullName: "Elif Soydan",
+    email: "elif.soydan@ornek.com",
+    phone: "0544 892 10 34",
+    date: "2027-01-04",
+    time: "20:00",
+    guests: "2",
+    seatingArea: "chefs-counter",
+    specialRequests: "Yıldönümü yemeği, açık ateş tezgahında yan yana iki koltuk.",
+    status: "beklemede",
+    submittedAt: "2027-01-01T17:45:00.000Z",
+  },
+  {
+    id: "res-103",
+    referenceCode: "CNQ-0106-5104",
+    fullName: "Kerim Başar",
+    email: "k.basar@ornek.com",
+    phone: "0533 605 78 12",
+    date: "2027-01-06",
+    time: "20:30",
+    guests: "10",
+    seatingArea: "cellar",
+    specialRequests: "Mahzen özel odası kurumsal akşam yemeği.",
+    status: "beklemede",
+    submittedAt: "2027-01-01T19:10:00.000Z",
+  },
+];
+
+export const INITIAL_CONTACTS: ContactRecord[] = [
+  {
+    id: "cnt-201",
+    ticketId: "MSG-38412",
+    fullName: "Berna Yılmaz",
+    email: "berna@dergi.com",
+    phone: "0530 222 19 84",
+    topic: "press",
+    message: "Ocak ayı gastronomi sayımız için Şef Kerem Soylu ile taş fırın teknikleri üzerine kısa bir söyleşi ve fotoğraf çekimi planlamak isteriz.",
+    isResolved: false,
+    submittedAt: "2027-01-01T11:30:00.000Z",
+  },
+  {
+    id: "cnt-202",
+    ticketId: "MSG-38489",
+    fullName: "Hakan Çelik",
+    email: "hakan.celik@sirket.com",
+    phone: "0532 718 44 09",
+    topic: "private-dining",
+    message: "15 Ocak Cuma akşamı 14 kişilik yönetim kurulu yemeğimiz için mahzen odası müsaitliği ve sabit tadım menüsü fiyat bilgisini paylaşabilir misiniz?",
+    isResolved: false,
+    submittedAt: "2027-01-01T16:05:00.000Z",
+  },
+];
+
+export const INITIAL_STAFF: StaffMember[] = [
+  {
+    id: "stf-1",
+    name: "Fatih Sarıbıyık",
+    email: "fatih@conqueroristanbul.com",
+    title: "Restoran Sahibi & Kurucu",
+    role: "admin",
+  },
+  {
+    id: "stf-2",
+    name: "Kerem Soylu",
+    email: "kerem@conqueroristanbul.com",
+    title: "Baş Şef (Executive Chef)",
+    role: "admin",
+  },
+  {
+    id: "stf-3",
+    name: "Deniz Aksoy",
+    email: "mutfak@conqueroristanbul.com",
+    title: "Sous Chef & Menü Editörü",
+    role: "editor",
+  },
+  {
+    id: "stf-4",
+    name: "Merve Kılıç",
+    email: "servis@conqueroristanbul.com",
+    title: "Vardiya & Stok Sorumlusu",
+    role: "editor",
   },
 ];
 
@@ -785,7 +1018,7 @@ export const SEATING_AREA_OPTIONS = [
   {
     id: "chefs-counter",
     label: "Açık Ateş Tezgahı",
-    description: "Meşe ızgarasını ve servis pasını doğrudan gören ceviz tezgah",
+    description: "Meşe ızgarasını ve taş fırını doğrudan gören ceviz tezgah",
   },
   {
     id: "cellar",

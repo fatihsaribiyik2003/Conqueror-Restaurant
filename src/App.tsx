@@ -10,10 +10,13 @@ import { VStack } from "@astryxdesign/core/VStack";
 import { defaultThemeSlug, themes } from "@/astryx-themes";
 import { RestaurantShell } from "@/components/RestaurantShell";
 import { AboutPage } from "@/pages/AboutPage";
+import { AdminPage } from "@/pages/AdminPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { HomePage } from "@/pages/HomePage";
 import { MenuPage } from "@/pages/MenuPage";
+import { QrMenuPage } from "@/pages/QrMenuPage";
 import { ReservationsPage } from "@/pages/ReservationsPage";
+import { RestaurantStoreProvider } from "@/services/restaurantStore";
 
 function NotFoundPage() {
   const navigate = useNavigate();
@@ -47,20 +50,24 @@ export function App() {
   };
 
   return (
-    <Theme theme={themes[defaultThemeSlug]} mode={colorMode}>
-      <RestaurantShell
-        colorMode={colorMode}
-        onToggleColorMode={toggleColorMode}
-      >
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/menu" element={<MenuPage />} />
-          <Route path="/hakkimizda" element={<AboutPage />} />
-          <Route path="/rezervasyon" element={<ReservationsPage />} />
-          <Route path="/iletisim" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </RestaurantShell>
-    </Theme>
+    <RestaurantStoreProvider>
+      <Theme theme={themes[defaultThemeSlug]} mode={colorMode}>
+        <RestaurantShell
+          colorMode={colorMode}
+          onToggleColorMode={toggleColorMode}
+        >
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/menu" element={<MenuPage />} />
+            <Route path="/qr-menu" element={<QrMenuPage />} />
+            <Route path="/hakkimizda" element={<AboutPage />} />
+            <Route path="/rezervasyon" element={<ReservationsPage />} />
+            <Route path="/iletisim" element={<ContactPage />} />
+            <Route path="/admin" element={<AdminPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </RestaurantShell>
+      </Theme>
+    </RestaurantStoreProvider>
   );
 }

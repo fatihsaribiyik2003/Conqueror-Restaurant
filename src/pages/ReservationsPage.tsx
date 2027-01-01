@@ -27,7 +27,7 @@ import {
   RESTAURANT_BRAND,
   SEATING_AREA_OPTIONS,
 } from "@/data/restaurantData";
-import { submitReservationRequest } from "@/services/restaurantService";
+import { useRestaurantStore } from "@/services/restaurantStore";
 import type { ReservationConfirmation } from "@/types/restaurant";
 
 type IsoDate = NonNullable<DateInputProps["value"]>;
@@ -60,6 +60,7 @@ interface FormErrors {
 export function ReservationsPage() {
   const navigate = useNavigate();
   const isDesktop = useMediaQuery("(min-width: 900px)");
+  const { createReservation } = useRestaurantStore();
 
   const todayIso = useMemo(() => toIsoDateString(new Date()), []);
   const maxDateIso = useMemo(() => {
@@ -139,7 +140,7 @@ export function ReservationsPage() {
 
     setIsSubmitting(true);
     try {
-      const result = await submitReservationRequest({
+      const result = await createReservation({
         date,
         time,
         guests,

@@ -3,7 +3,14 @@ export type DishTag =
   | "chef"
   | "new"
   | "vegetarian"
-  | "spicy";
+  | "spicy"
+  | "gluten-free";
+
+export type ReviewCategory = "Akşam Yemeği" | "Kahvaltı" | "Özel Davet";
+
+export type StaffRole = "admin" | "editor";
+
+export type ReservationStatus = "beklemede" | "onaylandi" | "iptal";
 
 export interface DishPortion {
   id: string;
@@ -16,6 +23,13 @@ export interface MenuCategory {
   id: string;
   name: string;
   description: string;
+}
+
+export interface DishShowcaseStage {
+  kicker: string;
+  backdropWord: string;
+  moodMode: "light" | "dark";
+  pairingNote: string;
 }
 
 export interface DishItem {
@@ -32,16 +46,30 @@ export interface DishItem {
   calories: number;
   imageUrl: string;
   tags: DishTag[];
+  inStock: boolean;
+  isChefDailySpecial?: boolean;
   featuredOnHome?: boolean;
+  showcaseStage?: DishShowcaseStage;
   chefRecommendationNote?: string;
   portions: DishPortion[];
+}
+
+export interface KitchenProcessStep {
+  stepNumber: string;
+  title: string;
+  subtitle: string;
+  durationOrTemp: string;
+  description: string;
+  imageUrl: string;
+  imageAlt: string;
 }
 
 export interface Testimonial {
   id: string;
   guestName: string;
   guestTitle: string;
-  visitContext: string;
+  category: ReviewCategory;
+  visitDate: string;
   quote: string;
 }
 
@@ -106,6 +134,13 @@ export interface ReservationInput {
   specialRequests: string;
 }
 
+export interface ReservationRecord extends ReservationInput {
+  id: string;
+  referenceCode: string;
+  status: ReservationStatus;
+  submittedAt: string;
+}
+
 export interface ReservationConfirmation {
   referenceCode: string;
   submittedAt: string;
@@ -121,8 +156,23 @@ export interface ContactFormInput {
   message: string;
 }
 
+export interface ContactRecord extends ContactFormInput {
+  id: string;
+  ticketId: string;
+  isResolved: boolean;
+  submittedAt: string;
+}
+
 export interface ContactSubmissionResult {
   ticketId: string;
   submittedAt: string;
   isMockMode: boolean;
+}
+
+export interface StaffMember {
+  id: string;
+  name: string;
+  email: string;
+  title: string;
+  role: StaffRole;
 }

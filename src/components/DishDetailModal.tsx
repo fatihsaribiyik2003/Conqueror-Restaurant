@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AspectRatio } from "@astryxdesign/core/AspectRatio";
+import { Badge } from "@astryxdesign/core/Badge";
 import { BottomSheet } from "@astryxdesign/core/BottomSheet";
 import { Button } from "@astryxdesign/core/Button";
 import { Dialog, DialogHeader } from "@astryxdesign/core/Dialog";
@@ -64,12 +65,22 @@ function DishDetailContent({
         <img src={dish.imageUrl} alt={dish.name} />
       </AspectRatio>
 
+      <HStack gap={2} wrap="wrap" vAlign="center">
+        {dish.isChefDailySpecial && (
+          <Badge label="Günün Şef Önerisi" variant="warning" />
+        )}
+        {!dish.inStock && <Badge label="Bugün Tükendi" variant="neutral" />}
+        <Text type="supporting" color="secondary">
+          Hazırlık ~{dish.prepTimeMinutes} dk · {dish.calories} kcal
+        </Text>
+      </HStack>
+
       <Text type="body">{dish.description}</Text>
 
       {dish.chefRecommendationNote && (
         <VStack gap={1}>
           <Text type="supporting" color="accent" weight="semibold">
-            MUTFAK NOTU
+            ŞEFİN NOTU
           </Text>
           <Text type="supporting" color="secondary">
             {dish.chefRecommendationNote}
@@ -80,7 +91,7 @@ function DishDetailContent({
       <Divider />
 
       <RadioList
-        label="Porsiyon Tercihi"
+        label="Porsiyon Seçenekleri"
         value={activePortion.id}
         onChange={onSelectPortion}
         width="100%"
@@ -104,13 +115,12 @@ function DishDetailContent({
 
       <VStack gap={1}>
         <Text type="supporting" weight="semibold">
-          Bileşenler: {dish.ingredients.join(", ")}
+          İçindekiler: {dish.ingredients.join(", ")}
         </Text>
         <Text type="supporting" color="secondary">
-          Hazırlık süresi ~{dish.prepTimeMinutes} dk
           {dish.allergens.length > 0
-            ? ` · Alerjenler: ${dish.allergens.join(", ")}`
-            : " · Belirgin yaygın alerjen içermez"}
+            ? `Alerjen Bilgisi: ${dish.allergens.join(", ")}`
+            : "Yaygın alerjen içermez"}
         </Text>
       </VStack>
 
@@ -121,10 +131,15 @@ function DishDetailContent({
               variant="primary"
               size="lg"
               width="100%"
-              label={`Seçime Ekle — ${formatLira(
-                activePortion.price,
-                dish.currency
-              )}`}
+              isDisabled={!dish.inStock}
+              label={
+                dish.inStock
+                  ? `Seçime Ekle — ${formatLira(
+                      activePortion.price,
+                      dish.currency
+                    )}`
+                  : "Bugün Tükendi"
+              }
               onClick={() => {
                 onAddToTastingList(dish, activePortion);
                 onClose();
