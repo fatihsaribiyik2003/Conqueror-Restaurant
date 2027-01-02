@@ -10,6 +10,7 @@ import { ClickableCard } from "@astryxdesign/core/ClickableCard";
 import { Divider } from "@astryxdesign/core/Divider";
 import { Grid } from "@astryxdesign/core/Grid";
 import { Heading } from "@astryxdesign/core/Heading";
+import { useMediaQuery } from "@astryxdesign/core/hooks";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Icon } from "@astryxdesign/core/Icon";
 import {
@@ -66,9 +67,11 @@ const DIETARY_QUICK_FILTERS: Array<{ id: "all" | DishTag; label: string }> = [
 export function QrMenuPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const isTablet = useMediaQuery("(min-width: 640px)");
+  const isDesktop = useMediaQuery("(min-width: 900px)");
   const rawTableParam = searchParams.get("masa") || searchParams.get("table");
   const hasTableNumber = Boolean(rawTableParam);
-  const tableLabel = rawTableParam ? `Masa ${rawTableParam}` : "Karaköy";
+  const tableLabel = rawTableParam ? `Masa ${rawTableParam}` : "Restaurant";
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const { categories, dishes } = useRestaurantStore();
@@ -191,12 +194,12 @@ export function QrMenuPage() {
     <>
       <Layout
         height="fill"
-        contentWidth={520}
+        contentWidth={isDesktop ? 1140 : isTablet ? 760 : 520}
         header={
           <Theme theme={themes[defaultThemeSlug]} mode="dark">
-            <LayoutHeader hasDivider padding={3}>
-              <VStack gap={2}>
-                <HStack gap={2} justify="between" vAlign="center">
+            <LayoutHeader hasDivider padding={isDesktop ? 4 : 3}>
+              <VStack gap={isDesktop ? 3 : 2}>
+                <HStack gap={2} justify="between" vAlign="center" wrap="wrap">
                   <HStack gap={2} vAlign="center">
                     <Icon icon={UtensilsCrossed} size="sm" />
                     <Heading level={3}>{RESTAURANT_BRAND.shortName}</Heading>
@@ -206,31 +209,68 @@ export function QrMenuPage() {
                     />
                   </HStack>
 
-                  <HStack gap={1.5} vAlign="center">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      icon={<Icon icon={Info} size="sm" />}
-                      label="Bilgi"
-                      onClick={() => setIsInfoSheetOpen(true)}
-                    />
-                  </HStack>
+                  {isDesktop ? (
+                    <HStack gap={2} vAlign="center">
+                      <TextInput
+                        ref={searchInputRef}
+                        type="search"
+                        enterKeyHint="search"
+                        label="Menüde ürün ara"
+                        isLabelHidden
+                        placeholder="Adana kebap, şiş, kahve veya tatlı ara..."
+                        value={searchQuery}
+                        onChange={setSearchQuery}
+                        startIcon="search"
+                        hasClear
+                        size="sm"
+                        width={320}
+                      />
+                      <Button
+                        variant={totalCount > 0 ? "primary" : "secondary"}
+                        size="sm"
+                        icon={<Icon icon={ShoppingBag} size="sm" />}
+                        label={
+                          totalCount > 0 ? `Listem (${totalCount})` : "Listem"
+                        }
+                        onClick={() => setIsOrderDrawerOpen(true)}
+                      />
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        icon={<Icon icon={Info} size="sm" />}
+                        label="Bilgi"
+                        onClick={() => setIsInfoSheetOpen(true)}
+                      />
+                    </HStack>
+                  ) : (
+                    <HStack gap={1.5} vAlign="center">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        icon={<Icon icon={Info} size="sm" />}
+                        label="Bilgi"
+                        onClick={() => setIsInfoSheetOpen(true)}
+                      />
+                    </HStack>
+                  )}
                 </HStack>
 
-                <TextInput
-                  ref={searchInputRef}
-                  type="search"
-                  enterKeyHint="search"
-                  label="Menüde ürün ara"
-                  isLabelHidden
-                  placeholder="Yemek, kahve, tatlı veya malzeme ara..."
-                  value={searchQuery}
-                  onChange={setSearchQuery}
-                  startIcon="search"
-                  hasClear
-                  size="md"
-                  width="100%"
-                />
+                {!isDesktop && (
+                  <TextInput
+                    ref={searchInputRef}
+                    type="search"
+                    enterKeyHint="search"
+                    label="Menüde ürün ara"
+                    isLabelHidden
+                    placeholder="Adana kebap, şiş, kahve veya tatlı ara..."
+                    value={searchQuery}
+                    onChange={setSearchQuery}
+                    startIcon="search"
+                    hasClear
+                    size="md"
+                    width="100%"
+                  />
+                )}
 
                 {!showCategoryGrid && (
                   <TabList
@@ -250,11 +290,11 @@ export function QrMenuPage() {
           </Theme>
         }
         content={
-          <LayoutContent padding={3}>
-            <VStack gap={5}>
+          <LayoutContent padding={isDesktop ? 5 : 3}>
+            <VStack gap={isDesktop ? 8 : 5}>
               {/* 1. ALLZINAPP TARZI RESİMLİ KATEGORİ VİTRİNİ */}
               {showCategoryGrid ? (
-                <VStack gap={5}>
+                <VStack gap={isDesktop ? 8 : 5}>
                   {/* Kapak Banner */}
                   <Card padding={0}>
                     <Overlay
@@ -262,7 +302,12 @@ export function QrMenuPage() {
                       position="fill"
                       align="end"
                       content={
-                        <VStack gap={1.5} padding={4} width="100%">
+                        <VStack
+                          gap={isDesktop ? 2 : 1.5}
+                          padding={isDesktop ? 6 : 4}
+                          width="100%"
+                          maxWidth={isDesktop ? 680 : undefined}
+                        >
                           <HStack gap={2} vAlign="center" wrap="wrap">
                             <Badge label="Açık" variant="green" />
                             <Text type="supporting" color="primary">
@@ -270,20 +315,21 @@ export function QrMenuPage() {
                             </Text>
                           </HStack>
                           <Heading level={1}>{RESTAURANT_BRAND.name}</Heading>
-                          <Text type="supporting" color="secondary">
-                            Kahvaltı, sıcak yemekler, taş fırın, tatlılar ve
-                            nitelikli kahveler.
+                          <Text type="body" color="secondary">
+                            Adana usulü zırh kebapları, kuzu şiş, ciğer şiş,
+                            taş fırın lezzetleri, tatlılar ve nitelikli
+                            kahveler.
                           </Text>
                           <HStack gap={2} wrap="wrap">
                             <Button
                               variant="primary"
-                              size="sm"
+                              size={isDesktop ? "md" : "sm"}
                               label="Tüm Menüyü Gör"
                               onClick={() => setActiveCategory("all")}
                             />
                             <Button
                               variant="secondary"
-                              size="sm"
+                              size={isDesktop ? "md" : "sm"}
                               label="Mekan Bilgisi"
                               onClick={() => setIsInfoSheetOpen(true)}
                             />
@@ -291,7 +337,10 @@ export function QrMenuPage() {
                         </VStack>
                       }
                     >
-                      <AspectRatio ratio={16 / 10} fit="cover">
+                      <AspectRatio
+                        ratio={isDesktop ? 21 / 8 : 16 / 10}
+                        fit="cover"
+                      >
                         <img
                           src={RESTAURANT_BRAND.heroImageUrl}
                           alt={RESTAURANT_BRAND.name}
@@ -300,7 +349,113 @@ export function QrMenuPage() {
                     </Overlay>
                   </Card>
 
-                  {/* 2 Sütunlu Resimli Kategori Kartları */}
+                  {/* Öne Çıkanlar — Adana Yöresi Kebap Seçkisi */}
+                  {chefSpecials.length > 0 && (
+                    <VStack gap={3}>
+                      <HStack gap={2} justify="between" vAlign="center">
+                        <VStack gap={0.5}>
+                          <Heading level={2}>Öne Çıkanlar</Heading>
+                          <Text type="supporting" color="secondary">
+                            Adana yöresi ocakbaşı ve zırh kebap spesiyalleri
+                          </Text>
+                        </VStack>
+                        <Badge label="Adana Spesiyal" variant="warning" />
+                      </HStack>
+
+                      <Grid columns={isDesktop ? 3 : 1} gap={isDesktop ? 4 : 2}>
+                        {chefSpecials.slice(0, 3).map((special) => (
+                          <ClickableCard
+                            key={special.id}
+                            padding={isDesktop ? 3 : 2}
+                            elevation="none"
+                            label={`${special.name} detaylarını aç`}
+                            onClick={() => setSelectedDish(special)}
+                          >
+                            {isDesktop ? (
+                              <VStack gap={3}>
+                                <Card padding={0} width="100%">
+                                  <AspectRatio ratio={16 / 10} fit="cover">
+                                    <img
+                                      src={special.imageUrl}
+                                      alt={special.name}
+                                      loading="lazy"
+                                    />
+                                  </AspectRatio>
+                                </Card>
+                                <VStack gap={1}>
+                                  <Heading level={4}>{special.name}</Heading>
+                                  <Text
+                                    type="supporting"
+                                    color="secondary"
+                                    maxLines={2}
+                                  >
+                                    {special.shortDescription}
+                                  </Text>
+                                  <HStack
+                                    gap={2}
+                                    justify="between"
+                                    vAlign="center"
+                                  >
+                                    <Text
+                                      type="body"
+                                      weight="bold"
+                                      color="accent"
+                                      hasTabularNumbers
+                                    >
+                                      {formatLira(
+                                        special.price,
+                                        special.currency
+                                      )}
+                                    </Text>
+                                    <Badge label="Acılı" variant="red" />
+                                  </HStack>
+                                </VStack>
+                              </VStack>
+                            ) : (
+                              <HStack gap={3} vAlign="center">
+                                <StackItem>
+                                  <Card padding={0} width={80}>
+                                    <AspectRatio ratio={1} fit="cover">
+                                      <img
+                                        src={special.imageUrl}
+                                        alt={special.name}
+                                        loading="lazy"
+                                      />
+                                    </AspectRatio>
+                                  </Card>
+                                </StackItem>
+                                <StackItem size="fill">
+                                  <VStack gap={0.5}>
+                                    <Heading level={4}>{special.name}</Heading>
+                                    <Text
+                                      type="supporting"
+                                      color="secondary"
+                                      maxLines={2}
+                                    >
+                                      {special.shortDescription}
+                                    </Text>
+                                    <Text
+                                      type="body"
+                                      weight="bold"
+                                      color="accent"
+                                      hasTabularNumbers
+                                    >
+                                      {formatLira(
+                                        special.price,
+                                        special.currency
+                                      )}
+                                    </Text>
+                                  </VStack>
+                                </StackItem>
+                              </HStack>
+                            )}
+                          </ClickableCard>
+                        ))}
+                      </Grid>
+                    </VStack>
+                  )}
+
+                  {/* Resimli Kategori Kartları: Mobilde 2, Tablette 3, Bilgisayarda 4 sütun */}
                   <VStack gap={3}>
                     <HStack gap={2} justify="between" vAlign="center">
                       <Heading level={2}>Menü Kategorileri</Heading>
@@ -309,7 +464,10 @@ export function QrMenuPage() {
                       </Text>
                     </HStack>
 
-                    <Grid columns={2} gap={3}>
+                    <Grid
+                      columns={isDesktop ? 4 : isTablet ? 3 : 2}
+                      gap={isDesktop ? 4 : 3}
+                    >
                       {categories.map((cat) => {
                         const itemCount = categoryCountMap.get(cat.id) ?? 0;
                         return (
@@ -350,62 +508,6 @@ export function QrMenuPage() {
                       })}
                     </Grid>
                   </VStack>
-
-                  {/* Günün Şef Önerileri */}
-                  {chefSpecials.length > 0 && (
-                    <VStack gap={3}>
-                      <HStack gap={2} justify="between" vAlign="center">
-                        <Heading level={2}>Öne Çıkanlar</Heading>
-                        <Badge label="Şef Önerisi" variant="warning" />
-                      </HStack>
-
-                      <VStack gap={2}>
-                        {chefSpecials.slice(0, 3).map((special) => (
-                          <ClickableCard
-                            key={special.id}
-                            padding={2}
-                            elevation="none"
-                            label={`${special.name} detaylarını aç`}
-                            onClick={() => setSelectedDish(special)}
-                          >
-                            <HStack gap={3} vAlign="center">
-                              <StackItem>
-                                <Card padding={0} width={76}>
-                                  <AspectRatio ratio={1} fit="cover">
-                                    <img
-                                      src={special.imageUrl}
-                                      alt={special.name}
-                                      loading="lazy"
-                                    />
-                                  </AspectRatio>
-                                </Card>
-                              </StackItem>
-                              <StackItem size="fill">
-                                <VStack gap={0.5}>
-                                  <Heading level={4}>{special.name}</Heading>
-                                  <Text
-                                    type="supporting"
-                                    color="secondary"
-                                    maxLines={2}
-                                  >
-                                    {special.shortDescription}
-                                  </Text>
-                                  <Text
-                                    type="body"
-                                    weight="bold"
-                                    color="accent"
-                                    hasTabularNumbers
-                                  >
-                                    {formatLira(special.price, special.currency)}
-                                  </Text>
-                                </VStack>
-                              </StackItem>
-                            </HStack>
-                          </ClickableCard>
-                        ))}
-                      </VStack>
-                    </VStack>
-                  )}
                 </VStack>
               ) : (
                 /* 2. KATEGORİ İÇİ ÜRÜN LİSTESİ & ARAMA SONUÇLARI */
@@ -470,7 +572,7 @@ export function QrMenuPage() {
                             </Text>
                           </VStack>
 
-                          <VStack gap={2}>
+                          <Grid columns={isDesktop ? 2 : 1} gap={isDesktop ? 3 : 2}>
                             {section.items.map((dish) => (
                               <ClickableCard
                                 key={dish.id}
@@ -579,7 +681,7 @@ export function QrMenuPage() {
                                 </HStack>
                               </ClickableCard>
                             ))}
-                          </VStack>
+                          </Grid>
                         </VStack>
                       ))}
                     </VStack>
@@ -603,53 +705,57 @@ export function QrMenuPage() {
           </LayoutContent>
         }
         footer={
-          <LayoutFooter hasDivider padding={2}>
-            <HStack gap={1} justify="between" vAlign="center" width="100%">
-              <StackItem size="fill">
-                <Button
-                  variant={showCategoryGrid ? "primary" : "ghost"}
-                  size="sm"
-                  width="100%"
-                  icon={<Icon icon={LayoutGrid} size="sm" />}
-                  label="Menü"
-                  onClick={resetToGrid}
-                />
-              </StackItem>
+          isDesktop ? undefined : (
+            <LayoutFooter hasDivider padding={2}>
+              <HStack gap={1} justify="between" vAlign="center" width="100%">
+                <StackItem size="fill">
+                  <Button
+                    variant={showCategoryGrid ? "primary" : "ghost"}
+                    size="sm"
+                    width="100%"
+                    icon={<Icon icon={LayoutGrid} size="sm" />}
+                    label="Menü"
+                    onClick={resetToGrid}
+                  />
+                </StackItem>
 
-              <StackItem size="fill">
-                <Button
-                  variant={isSearching ? "primary" : "ghost"}
-                  size="sm"
-                  width="100%"
-                  icon={<Icon icon={Search} size="sm" />}
-                  label="Ara"
-                  onClick={handleFocusSearch}
-                />
-              </StackItem>
+                <StackItem size="fill">
+                  <Button
+                    variant={isSearching ? "primary" : "ghost"}
+                    size="sm"
+                    width="100%"
+                    icon={<Icon icon={Search} size="sm" />}
+                    label="Ara"
+                    onClick={handleFocusSearch}
+                  />
+                </StackItem>
 
-              <StackItem size="fill">
-                <Button
-                  variant={totalCount > 0 ? "primary" : "ghost"}
-                  size="sm"
-                  width="100%"
-                  icon={<Icon icon={ShoppingBag} size="sm" />}
-                  label={totalCount > 0 ? `Listem (${totalCount})` : "Listem"}
-                  onClick={() => setIsOrderDrawerOpen(true)}
-                />
-              </StackItem>
+                <StackItem size="fill">
+                  <Button
+                    variant={totalCount > 0 ? "primary" : "ghost"}
+                    size="sm"
+                    width="100%"
+                    icon={<Icon icon={ShoppingBag} size="sm" />}
+                    label={
+                      totalCount > 0 ? `Listem (${totalCount})` : "Listem"
+                    }
+                    onClick={() => setIsOrderDrawerOpen(true)}
+                  />
+                </StackItem>
 
-              <StackItem size="fill">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  width="100%"
-                  icon={<Icon icon={Info} size="sm" />}
-                  label="Bilgi"
-                  onClick={() => setIsInfoSheetOpen(true)}
-                />
-              </StackItem>
-            </HStack>
-          </LayoutFooter>
+                <StackItem size="fill">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    width="100%"
+                    icon={<Icon icon={Info} size="sm" />}
+                    label="Bilgi"
+                    onClick={() => setIsInfoSheetOpen(true)}
+                  />
+                </StackItem>
+              </HStack>
+            </LayoutFooter>
+          )
         }
       />
 

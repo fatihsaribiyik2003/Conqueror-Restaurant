@@ -14,20 +14,20 @@ import type {
 } from "@/types/restaurant";
 
 export const RESTAURANT_BRAND: RestaurantBrand = {
-  name: "Conqueror Karaköy",
+  name: "Conqueror Restaurant",
   shortName: "CONQUEROR",
-  slogan: "Akmeşe Ateşi, Taş Fırın ve Mevsimsel Anadolu Sofrası",
+  slogan: "Adana Ocakbaşı, Akmeşe Ateşi ve Taş Fırın Sofrası",
   heroSubheadline:
-    "İstanbul Karaköy Boğazkesen'de; günlük yerel mahsuller, 400 derece taş fırın ve ağır odun ateşinde pişen imza tabaklarla sıcak bir gastronomi deneyimi.",
+    "Conqueror Restaurant'ta; zırhta çekilmiş Adana kebap, terbiyeli kuzu şiş, ciğer şiş ve günlük taze lezzetlerle sıcak bir sofra deneyimi.",
   heroImageUrl:
-    "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=85",
+    "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1600&q=85",
   introHeadline: "Ateşin Sabrı, Toprağın Mevsimi",
   introParagraphs: [
-    "Conqueror Karaköy, 1890 yapımı taş tonozlu bir liman hanının içinde, Anadolu'nun bereketli tedarik coğrafyasını açık odun ateşi ve taş fırın zanaatıyla buluşturmak için kuruldu.",
-    "Sabah erken saatlerde kıyı kooperatiflerinden ulaşan deniz mahsulleri, Trakya meralarından gelen dinlendirilmiş kesimler ve taş değirmen tahin-fıstık mahsulleri her gün mutfağımızda yeniden işlenir.",
+    "Conqueror Restaurant, Adana yöresinin köklü ocakbaşı ve zırh kebabı geleneğini açık odun ateşi ve taş fırın zanaatıyla buluşturmak için kuruldu.",
+    "Her sabah taze hazırlanan zırh kıyması, Trakya ve Toros yaylalarından seçilmiş kuzu etleri ve ev yapımı mezelerimiz gün boyu taze servis edilir.",
   ],
-  address: "Kemankeş Karamustafapaşa Mah. Boğazkesen Cad. No: 42, Karaköy, İstanbul",
-  district: "Boğazkesen No. 42 · Karaköy / İstanbul",
+  address: "Merkez Şube — Conqueror Restaurant, İstanbul",
+  district: "Conqueror Restaurant · Ocakbaşı & Fırın",
   phone: "+90 (212) 244 14 53",
   email: "sofra@conqueroristanbul.com",
   coordinatesLabel: "41.0256° K, 28.9784° D — Karaköy İskelesi'ne 4 dakika yürüyüş mesafesi",
@@ -192,6 +192,139 @@ export const MENU_CATEGORIES: MenuCategory[] = [
 
 export const MENU_DISHES: DishItem[] = [
   {
+    id: "dish-adana-kebap",
+    categoryId: "ana-yemekler",
+    name: "Zırh Kıyması Adana Kebap",
+    shortDescription:
+      "Elde zırhla çekilmiş erkek kuzu kıyması, kuyruk yağı, kapya biber ve pul biberle mangal ateşinde; köz domates-biber, sumaklı soğan ve tırnak pide ile.",
+    description:
+      "Adana yöresinin tescilli usulüyle günlük olarak elde zırhlanan kuzu eti; yalnızca kuyruk yağı, taze kapya biber ve acı pul biberle yoğrulup geniş demir şişlerde meşe korunda pişirilir. Yanında közlenmiş domates-biber, tablacı salatası, ezme ve sıcak tırnak pide ile servis edilir.",
+    ingredients: [
+      "Zırh Kuzu Kıyması",
+      "Kuyruk Yağı",
+      "Kapya Biber & Pul Biber",
+      "Sumaklı Soğan Piyazı",
+      "Köz Domates & Biber",
+      "Sıcak Tırnak Pide",
+    ],
+    allergens: ["Gluten"],
+    price: 480,
+    currency: "₺",
+    prepTimeMinutes: 16,
+    calories: 720,
+    imageUrl:
+      "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=1100&q=85",
+    tags: ["popular", "chef", "spicy"],
+    inStock: true,
+    isChefDailySpecial: true,
+    chefRecommendationNote:
+      "Makine kullanmadan tamamen elde zırhlanan etimiz meşe korunun sıcaklığıyla lokum kıvamında sulu kalır.",
+    portions: [
+      {
+        id: "single",
+        label: "Tek Porsiyon (180g · 1 Şiş)",
+        description: "Tablacı salatası, köz sebzeler ve sıcak tırnak pide ile",
+        price: 480,
+      },
+      {
+        id: "birbucuk",
+        label: "1.5 Porsiyon (270g)",
+        description: "Ekstra köz biber, ezme ve sıcak lavaş ilavesiyle",
+        price: 690,
+      },
+      {
+        id: "metre",
+        label: "Paylaşımlık Metre Adana (4 Kişilik)",
+        description: "Masa ortası geniş bakır tepside mezeler eşliğinde",
+        price: 1850,
+      },
+    ],
+  },
+  {
+    id: "dish-kuzu-sis",
+    categoryId: "ana-yemekler",
+    name: "Adana Usulü Kuzu Şiş Kebap",
+    shortDescription:
+      "Zeytinyağı ve kekikle 24 saat dinlendirilmiş lokum gibi kuzu şiş; közlenmiş biber, domates, sumaklı soğan ve sıcak lavaş ile.",
+    description:
+      "Genç erkek kuzu sırtından özenle seçilmiş parçaların soğuk sıkım zeytinyağı, dağ kekiği ve karabiberle dinlendirilip meşe közünde pişirilmesiyle hazırlanır. Yanında ezme, haydari, közlenmiş sebze ve sıcak lavaş sunulur.",
+    ingredients: [
+      "Marine Kuzu Sırt",
+      "Dağ Kekiği",
+      "Köz Domates & Yeşil Biber",
+      "Sumaklı Soğan",
+      "Sıcak Lavaş",
+    ],
+    allergens: ["Gluten"],
+    price: 540,
+    currency: "₺",
+    prepTimeMinutes: 15,
+    calories: 640,
+    imageUrl:
+      "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1100&q=85",
+    tags: ["popular", "chef", "gluten-free"],
+    inStock: true,
+    isChefDailySpecial: true,
+    chefRecommendationNote:
+      "Yüksek meşe ateşinde dış yüzeyi mühürlenerek iç suyunu korur; közlenmiş sarımsak ve biberle servis edilir.",
+    portions: [
+      {
+        id: "single",
+        label: "Tek Porsiyon (200g)",
+        description: "Köz sebzeler, soğan piyazı ve sıcak lavaş ile",
+        price: 540,
+      },
+      {
+        id: "birbucuk",
+        label: "1.5 Porsiyon (300g)",
+        description: "Bol meze eşliğinde doyurucu porsiyon",
+        price: 780,
+      },
+    ],
+  },
+  {
+    id: "dish-ciger-sis",
+    categoryId: "ana-yemekler",
+    name: "Adana Ciğer Şiş & Tablacı Salatası",
+    shortDescription:
+      "Taze doğranmış kuzu ciğeri ve kuyruk yağı şişte; kimyon, pul biber, bol sumaklı soğan, nane ve sıcak lavaş eşliğinde.",
+    description:
+      "Adana sabah kahvaltısından gece ocakbaşına kadar vazgeçilmez olan kuzu ciğer şiş; taze küp doğranıp ince şişlere kuyruk yağı ile dizilir, harlı mangal ateşinde saniyeler içinde pişirilerek sıcak lavaş üzerinde servis edilir.",
+    ingredients: [
+      "Taze Kuzu Ciğeri",
+      "Kuyruk Yağı",
+      "Kimyon & Acı Pul Biber",
+      "Sumaklı Soğan & Nane",
+      "Tablacı Salatası",
+    ],
+    allergens: ["Gluten"],
+    price: 430,
+    currency: "₺",
+    prepTimeMinutes: 10,
+    calories: 560,
+    imageUrl:
+      "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=1100&q=85",
+    tags: ["popular", "chef", "spicy"],
+    inStock: true,
+    isChefDailySpecial: true,
+    chefRecommendationNote:
+      "Sipariş anında pişirilir; üzerine taze kimyon ve acı pul biber serperek servis edilmesini öneririz.",
+    portions: [
+      {
+        id: "single",
+        label: "Tek Porsiyon (6 Şiş)",
+        description: "Tablacı salatası ve sıcak lavaş ile",
+        price: 430,
+      },
+      {
+        id: "birbucuk",
+        label: "1.5 Porsiyon (9 Şiş)",
+        description: "Ekstra soğan piyazı ve köz biber ile",
+        price: 620,
+      },
+    ],
+  },
+  {
     id: "dish-short-rib",
     categoryId: "ana-yemekler",
     name: "14 Saat Ağır Ateş Dana Kaburga",
@@ -215,7 +348,7 @@ export const MENU_DISHES: DishItem[] = [
       "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1100&q=85",
     tags: ["popular", "chef"],
     inStock: true,
-    isChefDailySpecial: true,
+    isChefDailySpecial: false,
     featuredOnHome: true,
     showcaseStage: {
       kicker: "İMZA SAHNE 01 · AĞIR ATEŞ",
@@ -264,7 +397,7 @@ export const MENU_DISHES: DishItem[] = [
       "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=1100&q=85",
     tags: ["chef", "popular"],
     inStock: true,
-    isChefDailySpecial: true,
+    isChefDailySpecial: false,
     featuredOnHome: true,
     showcaseStage: {
       kicker: "İMZA SAHNE 02 · TAŞ TABAN 400°C",
@@ -559,7 +692,7 @@ export const MENU_DISHES: DishItem[] = [
       "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1100&q=85",
     tags: ["vegetarian", "popular"],
     inStock: true,
-    isChefDailySpecial: true,
+    isChefDailySpecial: false,
     portions: [
       {
         id: "std",
@@ -936,7 +1069,7 @@ export const MENU_DISHES: DishItem[] = [
       "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
     tags: ["popular", "chef"],
     inStock: true,
-    isChefDailySpecial: true,
+    isChefDailySpecial: false,
     portions: [
       {
         id: "std",

@@ -95,7 +95,7 @@ export function RestaurantShell({
               heading={
                 <TopNavHeading
                   heading={RESTAURANT_BRAND.shortName}
-                  subheading="Karaköy · İstanbul"
+                  subheading="Restaurant · Ocakbaşı &amp; Fırın"
                   headingHref="/"
                 />
               }
@@ -189,7 +189,7 @@ export function RestaurantShell({
                   <GridSpan columns={isDesktop ? 5 : 1}>
                     <VStack gap={3} maxWidth={420}>
                       <Text type="supporting" color="accent" weight="semibold">
-                        BOĞAZKESEN NO. 42 · KARAKÖY
+                        CONQUEROR RESTAURANT
                       </Text>
                       <Heading level={2}>{RESTAURANT_BRAND.name}</Heading>
                       <Text type="body" color="secondary">

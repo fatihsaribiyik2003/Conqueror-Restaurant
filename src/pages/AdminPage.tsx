@@ -578,7 +578,7 @@ export function AdminPage() {
               heading={
                 <TopNavHeading
                   heading="Conqueror Yönetim"
-                  subheading="Karaköy · Mutfak & Salon Paneli"
+                  subheading="Restaurant · Mutfak &amp; Salon Paneli"
                   headingHref="/"
                 />
               }
@@ -1714,7 +1714,7 @@ export function AdminPage() {
               <TextInput
                 type="email"
                 label="Kurumsal E-posta"
-                placeholder="deniz@conquerorkarakoy.com"
+                placeholder="deniz@conquerorrestaurant.com"
                 value={staffEmail}
                 onChange={setStaffEmail}
                 width="100%"

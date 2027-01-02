@@ -197,7 +197,7 @@ export function HomePage() {
               <HStack gap={3} justify="between" vAlign="center" wrap="wrap">
                 <Text type="supporting" color="accent" weight="semibold">
                   {activeStageDish?.showcaseStage?.kicker ??
-                    "CONQUEROR KARAKÖY · İMZA SAHNE"}
+                    "CONQUEROR RESTAURANT · İMZA SAHNE"}
                 </Text>
                 <Text type="supporting" color="secondary" hasTabularNumbers>
                   Sahne 0{activeStageIdx + 1} / 0{stageDishes.length} ·{" "}
