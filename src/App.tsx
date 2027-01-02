@@ -57,7 +57,8 @@ export function App() {
           onToggleColorMode={toggleColorMode}
         >
           <Routes>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<QrMenuPage />} />
+            <Route path="/vitrin" element={<HomePage />} />
             <Route path="/menu" element={<MenuPage />} />
             <Route path="/qr-menu" element={<QrMenuPage />} />
             <Route path="/hakkimizda" element={<AboutPage />} />

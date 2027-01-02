@@ -29,7 +29,7 @@ import type {
   StaffRole,
 } from "@/types/restaurant";
 
-const STORAGE_KEY = "conqueror_karakoy_store_v3";
+const STORAGE_KEY = "conqueror_karakoy_store_v4";
 
 interface PersistedState {
   categories: MenuCategory[];

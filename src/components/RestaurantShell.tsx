@@ -72,8 +72,9 @@ export function RestaurantShell({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // QR Menü ve Yönetim Paneli kendi tam ekran mobil/çekmece kabuğuna sahiptir
+  // Ana sayfa (/), QR Menü ve Yönetim Paneli kendi tam ekran mobil/çekmece kabuğuna sahiptir
   const isStandaloneSurface =
+    location.pathname === "/" ||
     location.pathname.startsWith("/qr-menu") ||
     location.pathname.startsWith("/admin");
 

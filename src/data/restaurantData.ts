@@ -133,29 +133,60 @@ export const OPENING_HOURS: OpeningScheduleRow[] = [
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   {
+    id: "kahvaltilar",
+    name: "Kahvaltılıklar",
+    description: "Sıcak sahanda yumurtalar, menemen, kuymak ve yöresel kahvaltı tabakları",
+    imageUrl:
+      "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: "tost-atistirmalik",
+    name: "Tostlar & Atıştırmalıklar",
+    description: "Bazlama tostlar, çıtır sepet ve paylaşımlık sıcak atıştırmalıklar",
+    imageUrl:
+      "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=85",
+  },
+  {
+    id: "burgerler",
+    name: "Burgerler & Wrapler",
+    description: "El yapımı köfte burgerler, özel soslu tavuk burger ve dürüm çeşitleri",
+    imageUrl:
+      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
+  },
+  {
     id: "baslangiclar",
     name: "Başlangıçlar",
     description: "Soğuk sıkım zeytinyağlılar, mandıra peynirleri ve köz başlangıçlar",
+    imageUrl:
+      "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: "ana-yemekler",
     name: "Ana Yemekler",
-    description: "Akmeşe korunda pişen dinlendirilmiş etler, zırh kebapları ve kıyı balıkları",
+    description: "Akmeşe korunda pişen dinlendirilmiş etler, makarnalar ve kıyı balıkları",
+    imageUrl:
+      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: "tas-firin",
     name: "Taş Fırın",
     description: "48 saat ekşi mayalı hamurla 400°C taş tabanda pişen pideler ve güveçler",
+    imageUrl:
+      "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: "tatlilar",
     name: "Tatlılar",
-    description: "Gaziantep boz fıstığı, Bozkır tahini ve taş fırın dokunuşlu tatlılar",
+    description: "Sıcak waffle, tiramisu, tahinli fondan ve günlük taze tatlılar",
+    imageUrl:
+      "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85",
   },
   {
     id: "icecekler",
-    name: "İçecekler",
-    description: "Ev yapımı botanik şerbetler, soğuk demlemeler ve özel kavrum kahveler",
+    name: "Kahveler & İçecekler",
+    description: "Türk kahvesi, nitelikli sıcak-soğuk kahveler, çay ve ev yapımı kokteyller",
+    imageUrl:
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85",
   },
 ];
 
@@ -731,6 +762,346 @@ export const MENU_DISHES: DishItem[] = [
         label: "Fıstık Pralin Katmanlı",
         description: "Çift top gelato ve fincan tabanında fıstık ezmesi ile",
         price: 320,
+      },
+    ],
+  },
+  {
+    id: "dish-menemen",
+    categoryId: "kahvaltilar",
+    name: "Bakır Sahanda Menemen",
+    shortDescription:
+      "Taze köy domatesi, sivri biber, tereyağında çırpılmış serbest gezen yumurta ve isteğe göre eski kaşar.",
+    description:
+      "Taş fırından sıcak çıkan ekşi maya ekmek dilimleri eşliğinde bakır sahanda sıcak servis edilen klasik menemen.",
+    ingredients: ["Köy Domatesi", "Sivri Biber", "Tereyağı", "Gezen Tavuk Yumurtası"],
+    allergens: ["Yumurta", "Süt Ürünleri"],
+    price: 220,
+    currency: "₺",
+    prepTimeMinutes: 12,
+    calories: 380,
+    imageUrl:
+      "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=85",
+    tags: ["popular", "vegetarian"],
+    inStock: true,
+    portions: [
+      {
+        id: "classic",
+        label: "Klasik Menemen",
+        description: "Ekşi maya ekmek ile tek kişilik sahan",
+        price: 220,
+      },
+      {
+        id: "cheese",
+        label: "Kaşarlı Menemen",
+        description: "İlave eski kaşar peyniri ile",
+        price: 245,
+      },
+    ],
+  },
+  {
+    id: "dish-kuymak",
+    categoryId: "kahvaltilar",
+    name: "Trabzon Tereyağlı Kuymak",
+    shortDescription:
+      "Fırınlanmış mısır unu, yayla tereyağı ve bolca uzayan kolot peyniriyle sıcak kahvaltı klasiği.",
+    description:
+      "Ağır ateşte bakır tavada köpürtülen gerçek Trabzon yayla tereyağı ve kolot peyniri ile hazırlanır.",
+    ingredients: ["Mısır Unu", "Yayla Tereyağı", "Kolot Peyniri"],
+    allergens: ["Süt Ürünleri"],
+    price: 210,
+    currency: "₺",
+    prepTimeMinutes: 14,
+    calories: 520,
+    imageUrl:
+      "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=900&q=85",
+    tags: ["chef", "vegetarian"],
+    inStock: true,
+    portions: [
+      {
+        id: "single",
+        label: "Tek Kişilik Sahan",
+        description: "Sıcak ekmek sepeti ile",
+        price: 210,
+      },
+      {
+        id: "sharing",
+        label: "İki Kişilik Sahan",
+        description: "Masaya paylaşımlık büyük sahan",
+        price: 360,
+      },
+    ],
+  },
+  {
+    id: "dish-omlet",
+    categoryId: "kahvaltilar",
+    name: "Sucuklu Yumurta & Sıcak Börek",
+    shortDescription:
+      "Kasap sucuğuyla sahanda yumurta, çıtır sigara böreği ve mevsim yeşillikleri.",
+    description:
+      "Günlük kasap sucuğu, köy tereyağında pişen çift yumurta ve yanında iki adet sıcak peynirli sigara böreği.",
+    ingredients: ["Kasap Sucuğu", "Yumurta", "Beyaz Peynir", "Yeşillik"],
+    allergens: ["Yumurta", "Gluten", "Süt Ürünleri"],
+    price: 240,
+    currency: "₺",
+    prepTimeMinutes: 10,
+    calories: 540,
+    imageUrl:
+      "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85",
+    tags: ["popular"],
+    inStock: true,
+    portions: [
+      {
+        id: "std",
+        label: "Standart Servis",
+        description: "2 yumurta ve 2 sigara böreği ile",
+        price: 240,
+      },
+    ],
+  },
+  {
+    id: "dish-bazlama-tost",
+    categoryId: "tost-atistirmalik",
+    name: "Conqueror Bazlama Karışık Tost",
+    shortDescription:
+      "El yapımı yumuşak bazlama ekmeğinde kasap sucuk, eriyen kaşar peyniri, kekik ve patates kızartması.",
+    description:
+      "Tereyağı ile döküm ızgarada mühürlenen sıcak bazlama ekmeğinde bol malzemeli karışık tost; baharatlı patates kızartması ve söğüş ile.",
+    ingredients: ["Bazlama Ekmeği", "Kasap Sucuk", "Kaşar Peyniri", "Tereyağı"],
+    allergens: ["Gluten", "Süt Ürünleri"],
+    price: 240,
+    currency: "₺",
+    prepTimeMinutes: 10,
+    calories: 610,
+    imageUrl:
+      "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=85",
+    tags: ["popular"],
+    inStock: true,
+    portions: [
+      {
+        id: "mix",
+        label: "Karışık Bazlama Tost",
+        description: "Patates kızartması ve söğüş tabağı ile",
+        price: 240,
+      },
+      {
+        id: "cheese",
+        label: "Kaşarlı Bazlama Tost",
+        description: "Vejetaryen seçenek, bol eski kaşar ile",
+        price: 215,
+      },
+    ],
+  },
+  {
+    id: "dish-crispy-basket",
+    categoryId: "tost-atistirmalik",
+    name: "Çıtır Paylaşım Sepeti",
+    shortDescription:
+      "Çıtır tavuk şeritleri, soğan halkası, sigara böreği, baharatlı patates ve iki özel dip sos.",
+    description:
+      "Arkadaş buluşmalarının ve maç akşamlarının favorisi sıcak çıtır tabak; ballı hardal ve sarımsaklı aioli sos ile.",
+    ingredients: ["Tavuk Şerit", "Parmak Patates", "Soğan Halkası", "Sigara Böreği"],
+    allergens: ["Gluten", "Yumurta", "Süt Ürünleri"],
+    price: 340,
+    currency: "₺",
+    prepTimeMinutes: 12,
+    calories: 890,
+    imageUrl:
+      "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=900&q=85",
+    tags: ["popular"],
+    inStock: true,
+    portions: [
+      {
+        id: "std",
+        label: "Paylaşımlık Sepet",
+        description: "2-3 kişilik bol porsiyon",
+        price: 340,
+      },
+    ],
+  },
+  {
+    id: "dish-big-burger",
+    categoryId: "burgerler",
+    name: "Conqueror Big Boss Burger",
+    shortDescription:
+      "160g ev yapımı dana köfte, 100g ızgara jülyen et, cheddar peyniri, karamelize soğan ve özel sos.",
+    description:
+      "Brioche burger ekmeğinde çıtır marul, kornişon turşu, eriyen cheddar ve baharatlı parmak patates ile servis edilir.",
+    ingredients: ["Dana Köfte", "Jülyen Et", "Cheddar", "Karamelize Soğan", "Brioche"],
+    allergens: ["Gluten", "Süt Ürünleri", "Yumurta", "Susam"],
+    price: 390,
+    currency: "₺",
+    prepTimeMinutes: 15,
+    calories: 920,
+    imageUrl:
+      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",
+    tags: ["popular", "chef"],
+    inStock: true,
+    isChefDailySpecial: true,
+    portions: [
+      {
+        id: "std",
+        label: "Tek Menü (Patates & Sos ile)",
+        description: "160g köfte + 100g jülyen et",
+        price: 390,
+      },
+      {
+        id: "double",
+        label: "Double Köfte Menü",
+        description: "Ekstra köfte ve ekstra cheddar ile",
+        price: 490,
+      },
+    ],
+  },
+  {
+    id: "dish-chicken-wrap",
+    categoryId: "burgerler",
+    name: "Izgara Tavuklu & Cheddarlı Wrap",
+    shortDescription:
+      "Lavaşta marine edilmiş tavuk göğsü, renkli biberler, mantar, cheddar ve trüflü mayonez.",
+    description:
+      "Yüksek ateşte sotelenmiş sebze ve tavuk şeritlerinin sıcak lavaş içinde mühürlenmesiyle hazırlanır; patates kızartması eşlik eder.",
+    ingredients: ["Tavuk Göğsü", "Kapya Biber", "Mantar", "Cheddar", "Lavaş"],
+    allergens: ["Gluten", "Süt Ürünleri"],
+    price: 350,
+    currency: "₺",
+    prepTimeMinutes: 14,
+    calories: 690,
+    imageUrl:
+      "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=900&q=85",
+    tags: ["spicy"],
+    inStock: true,
+    portions: [
+      {
+        id: "std",
+        label: "Standart Wrap Menü",
+        description: "Patates kızartması ve sos ile",
+        price: 350,
+      },
+    ],
+  },
+  {
+    id: "dish-waffle",
+    categoryId: "tatlilar",
+    name: "Conqueror Çikolatalı Waffle",
+    shortDescription:
+      "Sıcak Belçika hamuru üzerinde sütlü-bitter çikolata, taze çilek, muz, fındık ve antep fıstığı.",
+    description:
+      "Sipariş anında pişirilen çıtır-yumuşak waffle hamuru, günlük mevsim meyveleri ve bol çikolata soslarıyla hazırlanır.",
+    ingredients: ["Waffle Hamuru", "Belçika Çikolatası", "Çilek", "Muz", "Fındık"],
+    allergens: ["Gluten", "Süt Ürünleri", "Yumurta", "Kuruyemiş"],
+    price: 350,
+    currency: "₺",
+    prepTimeMinutes: 10,
+    calories: 740,
+    imageUrl:
+      "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=900&q=85",
+    tags: ["popular", "vegetarian"],
+    inStock: true,
+    portions: [
+      {
+        id: "classic",
+        label: "Klasik Waffle",
+        description: "Çilek, muz, çift çikolata ve fıstık ile",
+        price: 350,
+      },
+      {
+        id: "icecream",
+        label: "Dondurmalı Waffle",
+        description: "1 top vanilyalı dondurma ilavesiyle",
+        price: 385,
+      },
+    ],
+  },
+  {
+    id: "dish-turkish-coffee",
+    categoryId: "icecekler",
+    name: "Közde Türk Kahvesi",
+    shortDescription:
+      "Orta kavrulmuş taze çekilmiş Türk kahvesi; lokum ve soğuk su eşliğinde fincanda.",
+    description:
+      "Ağır ateşte bol köpüklü pişirilen klasik Türk kahvesi; sade, orta veya şekerli olarak hazırlanır.",
+    ingredients: ["Taze Çekilmiş Arabica Türk Kahvesi", "Lokum"],
+    allergens: [],
+    price: 120,
+    currency: "₺",
+    prepTimeMinutes: 5,
+    calories: 15,
+    imageUrl:
+      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85",
+    tags: ["popular", "vegetarian", "gluten-free"],
+    inStock: true,
+    portions: [
+      {
+        id: "single",
+        label: "Tek Fincan (Sade / Orta / Şekerli)",
+        description: "Geleneksel lokum ikramı ile",
+        price: 120,
+      },
+      {
+        id: "double",
+        label: "Duble Türk Kahvesi",
+        description: "Geniş fincanda çift porsiyon",
+        price: 170,
+      },
+    ],
+  },
+  {
+    id: "dish-ice-latte",
+    categoryId: "icecekler",
+    name: "Ice Latte",
+    shortDescription:
+      "Taze çift çekim espresso, soğuk süt ve kristal buz küpleri ile ferahlatıcı kahve.",
+    description:
+      "Özel kavrum çekirdeklerle hazırlanan soğuk sütlü espresso; isteğe göre badem veya yulaf sütüyle servis edilir.",
+    ingredients: ["Espresso", "Soğuk Süt", "Buz"],
+    allergens: ["Süt Ürünleri"],
+    price: 170,
+    currency: "₺",
+    prepTimeMinutes: 3,
+    calories: 120,
+    imageUrl:
+      "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85",
+    tags: ["popular", "vegetarian", "gluten-free"],
+    inStock: true,
+    portions: [
+      {
+        id: "std",
+        label: "Standart (350 ml)",
+        description: "Tam yağlı veya laktozsuz süt ile",
+        price: 170,
+      },
+      {
+        id: "oat",
+        label: "Yulaf / Badem Sütlü",
+        description: "Bitkisel süt alternatifiyle",
+        price: 200,
+      },
+    ],
+  },
+  {
+    id: "dish-cool-lime",
+    categoryId: "icecekler",
+    name: "Cool Lime & Taze Nane",
+    shortDescription:
+      "Misket limonu özü, ezilmiş taze nane yaprakları ve buzlu ferahlatıcı soğuk içecek.",
+    description:
+      "Yaz-kış ferahlık sunan ev yapımı narenciye ve nane karışımı.",
+    ingredients: ["Misket Limonu", "Taze Nane", "Doğal Şurup", "Buz"],
+    allergens: [],
+    price: 195,
+    currency: "₺",
+    prepTimeMinutes: 3,
+    calories: 95,
+    imageUrl:
+      "https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=900&q=85",
+    tags: ["new", "vegetarian", "gluten-free"],
+    inStock: true,
+    portions: [
+      {
+        id: "glass",
+        label: "Büyük Bardak (400 ml)",
+        description: "Bol buz ve taze lime dilimi ile",
+        price: 195,
       },
     ],
   },
